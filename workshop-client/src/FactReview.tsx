@@ -378,7 +378,7 @@ export function FactReview({
           {tab === "sync" && !loading && !error && (
             <section className="fact-review-sync-summary" aria-label="Search sync summary">
               <p className="memory-review-explanation">
-                These facts and episodes are saved, but their search copy failed to update, so Kai cannot recall them yet.
+                These facts and episodes are saved, but their search copy failed to update, so Spear cannot recall them yet.
                 {sync && sync.blocked > 0 && ` ${sync.blocked} later change${sync.blocked === 1 ? " is" : "s are"} waiting behind them.`}
               </p>
               <div className="memory-review-toolbar">
@@ -395,15 +395,15 @@ export function FactReview({
                     ? "The search index matches your memory."
                     : [
                         // Missing rows come first: they are current facts
-                        // Kai cannot recall, unlike leftovers, which only
+                        // Spear cannot recall, unlike leftovers, which only
                         // take up space.
                         audit.missing.length > 0
-                          ? `${audit.missing.length} current fact(s) have no search row, so Kai cannot recall them.`
+                          ? `${audit.missing.length} current fact(s) have no search row, so Spear cannot recall them.`
                           : "",
                         audit.orphan.length + audit.unknown.length + audit.duplicate > 0
                           ? `The search index has ${audit.orphan.length} leftover and ${audit.unknown.length} unknown row(s)` +
                             `${audit.duplicate > 0 ? `, and ${audit.duplicate} item(s) with duplicates` : ""}. ` +
-                            "Kai never recalls them; they only take up space."
+                            "Spear never recalls them; they only take up space."
                           : "",
                       ].filter(Boolean).join(" ")}
                 </p>

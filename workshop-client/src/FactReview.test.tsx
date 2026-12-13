@@ -92,7 +92,7 @@ const forgottenList = {
     preview: "Deploys run on Fridays.",
     reason: "Retired during reconciliation.",
     revisionId: "mfr_gone",
-    scope: { key: "kai", kind: "project" },
+    scope: { key: "spear", kind: "project" },
     state: "retracted" as const,
   }],
 };
@@ -296,7 +296,7 @@ describe("Workshop fact review", () => {
     await user.click(screen.getByRole("button", { name: "Check search index" }));
 
     const note = await screen.findByRole("note");
-    expect(note).toHaveTextContent("1 current fact(s) have no search row, so Kai cannot recall them.");
+    expect(note).toHaveTextContent("1 current fact(s) have no search row, so Spear cannot recall them.");
     expect(note).not.toHaveTextContent("leftover");
   });
 });

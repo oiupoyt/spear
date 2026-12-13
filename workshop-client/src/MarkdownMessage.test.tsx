@@ -19,7 +19,7 @@ describe("Workshop Markdown messages", () => {
           "| --- | --- |",
           "| Build | Green |",
           "",
-          "[Open the PR](https://github.com/dcellison/kai/pull/910)",
+          "[Open the PR](https://github.com/oiupoyt/spear/pull/910)",
         ].join("\n")}
       />,
     );
@@ -62,14 +62,14 @@ describe("Workshop Markdown messages", () => {
   });
 
   it("highlights only server-resolved mention offsets", () => {
-    const body = "🧭 @Kai coordinate with @Daniel; leave @Unknown plain.";
+    const body = "🧭 @Spear coordinate with @Daniel; leave @Unknown plain.";
     const { container } = render(
       <MarkdownMessage
         body={body}
         mentions={[
           {
             kind: "agent",
-            length: 4,
+            length: 6,
             principalId: "prn_00000000000000000000000000000002",
             start: 2,
           },
@@ -77,7 +77,7 @@ describe("Workshop Markdown messages", () => {
             kind: "human",
             length: 7,
             principalId: "prn_00000000000000000000000000000001",
-            start: 23,
+            start: 25,
           },
         ]}
       />,
@@ -85,7 +85,7 @@ describe("Workshop Markdown messages", () => {
 
     const mentions = container.querySelectorAll(".message-mention");
     expect(mentions).toHaveLength(2);
-    expect(mentions[0]).toHaveTextContent("@Kai");
+    expect(mentions[0]).toHaveTextContent("@Spear");
     expect(mentions[0]).toHaveClass("message-mention-agent");
     expect(mentions[1]).toHaveTextContent("@Daniel");
     expect(mentions[1]).toHaveClass("message-mention-human");

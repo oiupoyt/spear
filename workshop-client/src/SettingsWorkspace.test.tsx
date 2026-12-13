@@ -257,9 +257,9 @@ const runtime: WorkshopSettingsWorkspace = {
     source: "runtime policy",
     value: 1800,
   },
-  workspace: "/srv/kai",
+  workspace: "/srv/spear",
   workspaces: [
-    { current: true, home: false, name: "Kai", path: "/srv/kai" },
+    { current: true, home: false, name: "Spear", path: "/srv/spear" },
     { current: false, home: true, name: "Home", path: "/srv/home" },
   ],
 };
@@ -340,7 +340,7 @@ const githubSettings: WorkshopGitHubSettings = {
   repositories: [
     {
       automationAuthorized: true,
-      repository: "dcellison/kai",
+      repository: "oiupoyt/spear",
       source: "operator",
     },
     {
@@ -456,7 +456,7 @@ function renderSettings(
         isAdministrator={isAdministrator}
         principalName="Daniel"
         roleLabel="Workshop administrator"
-        runtimeLabel="Kai"
+        runtimeLabel="Spear"
         runActive={runActive}
         session={session}
       />
@@ -476,7 +476,7 @@ function renderAgentRuntime(
       isAdministrator={isAdministrator}
       principalName="Daniel"
       roleLabel="Workshop administrator"
-      runtimeLabel="Kai"
+      runtimeLabel="Spear"
       runActive={runActive}
       session={session}
     />,
@@ -916,9 +916,9 @@ describe("Settings workspace", () => {
     expect(await screen.findByLabelText("Backend")).toHaveValue("claude:anthropic");
     expect(screen.getByLabelText("Backend")).toHaveValue("claude:anthropic");
     expect(screen.getByRole("option", { name: "claude · anthropic" })).toBeVisible();
-    expect(screen.getByRole("option", { name: "Kai" })).toBeVisible();
+    expect(screen.getByRole("option", { name: "Spear" })).toBeVisible();
     expect(screen.getByRole("option", { name: "Home" })).toBeVisible();
-    expect(screen.getByRole("option", { name: "Kai" })).toHaveValue("0");
+    expect(screen.getByRole("option", { name: "Spear" })).toHaveValue("0");
     expect(screen.getByRole("option", { name: "Home" })).toHaveValue("1");
     expect(screen.getByLabelText("Active workspace")).toHaveValue("0");
     expect(screen.getByText("PROTECTED_KEY")).toBeVisible();
@@ -1096,7 +1096,7 @@ describe("Settings workspace", () => {
 
     await user.selectOptions(backend, "codex:openai");
     await user.click(screen.getByRole("button", { name: "Switch backend" }));
-    await acceptConfirmation(user, /other people and Kai itself will not restart/);
+    await acceptConfirmation(user, /other people and Spear itself will not restart/);
     expect(window.confirm).not.toHaveBeenCalled();
     expect(updateRuntimeSettings).toHaveBeenCalledWith(
       session,
@@ -1161,7 +1161,7 @@ describe("Settings workspace", () => {
 
     expect(await screen.findByRole("heading", { name: "GitHub" })).toBeVisible();
     expect(screen.getByText("dcellison")).toBeVisible();
-    expect(screen.getByText("dcellison/kai")).toBeVisible();
+    expect(screen.getByText("oiupoyt/spear")).toBeVisible();
     expect(screen.getByText("operator · automation authorized")).toBeVisible();
     expect(screen.getByText("user · notifications only")).toBeVisible();
     expect(screen.queryByText("Recent reviews")).not.toBeInTheDocument();

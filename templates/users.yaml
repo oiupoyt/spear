@@ -1,18 +1,18 @@
-# Telegram-user configuration for Kai. users.yaml is required when the
+# Telegram-user configuration for Spear. users.yaml is required when the
 # Telegram adapter is enabled and optional for Workshop-only deployments.
 # When present, the daemon fails closed if it cannot parse it.
 #
 # Canonical paths:
-#   protected installs (`make install`, which invokes sudo): /etc/kai/users.yaml
+#   protected installs (`make install`, which invokes sudo): /etc/spear/users.yaml
 #   single-user installs (`make config` then `make run`):
-#       ${XDG_CONFIG_HOME:-$HOME/.config}/kai/users.yaml
+#       ${XDG_CONFIG_HOME:-$HOME/.config}/spear/users.yaml
 #
 # `make config` writes the correct location for the deployment mode
-# you select. KAI_USERS_YAML can override either for tests/dev.
+# you select. SPEAR_USERS_YAML can override either for tests/dev.
 #
 # Required fields per Telegram user: telegram_id, name.
 # All other fields are optional. Omitted fields inherit installation
-# defaults from the backend/provider model registry, .env or /etc/kai/env,
+# defaults from the backend/provider model registry, .env or /etc/spear/env,
 # and the hardcoded defaults documented in the templates/.env header.
 
 users:
@@ -26,7 +26,7 @@ users:
     # home_workspace: ~/projects/main  # per-user home workspace
 
     # External services this user's persistent agent may call through
-    # Kai's credential-injecting proxy. Omission means no services, even
+    # Spear's credential-injecting proxy. Omission means no services, even
     # for admins. Names must match enabled entries in services.yaml.
     allowed_services:
       - perplexity
@@ -38,7 +38,7 @@ users:
 
     # Backend override. When omitted, this user inherits the installation
     # default selected during `make config`. Protected installs accept only
-    # backend identifiers present in admin-owned /etc/kai/backends.yaml;
+    # backend identifiers present in admin-owned /etc/spear/backends.yaml;
     # users cannot configure executable paths here. Supported identifiers:
     # "claude", "codex", "goose", "opencode", and "pi". Goose, OpenCode,
     # and Pi also require a provider. OpenCode models use full
@@ -76,7 +76,7 @@ users:
     # issue_triage: true
     # Issue triage can comment and apply existing repo labels when enabled.
     # Project-board assignment is additionally fail-closed: list exact GitHub
-    # Project titles here if Kai may add this user's triaged issues to them.
+    # Project titles here if Spear may add this user's triaged issues to them.
     # allowed_triage_projects:
     #   - Sprint 1
     #   - Bug triage

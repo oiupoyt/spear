@@ -1707,7 +1707,7 @@ function SettingsWorkspaceContent({
                     event.preventDefault();
                     void mutateRuntime(
                       { field: "backend", value: runtimeBackend },
-                      "Switch backend? Your current provider session will end. Your next message will start on the selected backend; other people and Kai itself will not restart.",
+                      "Switch backend? Your current provider session will end. Your next message will start on the selected backend; other people and Spear itself will not restart.",
                     );
                   }}
                 >
@@ -2087,7 +2087,7 @@ function SettingsWorkspaceContent({
                   <CloseIcon />
                 </button>
               </header>
-              <p>Kai stores the value without returning it to this or any other client.</p>
+              <p>Spear stores the value without returning it to this or any other client.</p>
               <form onSubmit={(event) => { event.preventDefault(); void saveWorkspaceSecret(); }}>
                 <label htmlFor="workspace-secret-key">Environment key</label>
                 <input
@@ -2648,7 +2648,7 @@ function SettingsWorkspaceContent({
             <h2>Client preferences</h2>
             <p>
               Control presentation on each connected client without changing
-              how your other Kai clients behave.
+              how your other Spear clients behave.
             </p>
           </div>
           <div className="settings-client-preferences">

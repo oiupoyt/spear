@@ -529,7 +529,7 @@ describe("Memory reconciliation triage", () => {
           replacement: {
             content: "The operator-confirmed current fact",
             scope_kind: "project",
-            scope_key: "project-kai",
+            scope_key: "project-spear",
           },
         },
         disposition: "approve" as const,
@@ -539,7 +539,7 @@ describe("Memory reconciliation triage", () => {
     render(
       <ConfirmationProvider>
         <MemoryReconciliation
-          allowedProjects={[{ displayName: "Kai", projectId: "project-kai" }]}
+          allowedProjects={[{ displayName: "Spear", projectId: "project-spear" }]}
           onAuthenticationFailure={vi.fn()}
           onBack={vi.fn()}
           token="secret"
@@ -550,7 +550,7 @@ describe("Memory reconciliation triage", () => {
     expect(await screen.findByLabelText("Decision")).toHaveValue("approve");
     expect(screen.getByLabelText("Current wording")).toHaveValue("The operator-confirmed current fact");
     expect(screen.getByLabelText("Scope")).toHaveValue("project");
-    expect(screen.getByLabelText("Project")).toHaveValue("project-kai");
+    expect(screen.getByLabelText("Project")).toHaveValue("project-spear");
     expect(screen.getByRole("button", { name: "Save decision" })).toBeEnabled();
   });
 

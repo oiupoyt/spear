@@ -60,7 +60,7 @@ export const WORKSHOP_THEME_CATALOG = [
 
 export type WorkshopThemeId = (typeof WORKSHOP_THEME_CATALOG)[number]["themeId"];
 
-const THEME_HINT_KEY = "kai.workshop.theme-hint.v1";
+const THEME_HINT_KEY = "spear.workshop.theme-hint.v1";
 const THEMES_BY_ID = new Map<string, (typeof WORKSHOP_THEME_CATALOG)[number]>(
   WORKSHOP_THEME_CATALOG.map((theme) => [theme.themeId, theme]),
 );

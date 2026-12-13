@@ -20,9 +20,9 @@ const session = {
 };
 const job: WorkshopScheduledJob = {
   active: true,
-  agentName: "Kai",
+  agentName: "Spear",
   autoRemove: false,
-  channelName: "Kai",
+  channelName: "Spear",
   createdAt: "2026-09-18T12:00:00Z",
   deliveryTransports: ["telegram", "workshop_client"],
   id: 7,
@@ -66,7 +66,7 @@ describe("Scheduled jobs workspace", () => {
     expect(await screen.findByRole("heading", { name: "Scheduled jobs", level: 1 })).toBeVisible();
     expect(screen.getByRole("button", { name: /Daily status/ })).toBeVisible();
     expect(screen.getByText("Report project status.")).toBeVisible();
-    expect(screen.getByText(/Kai · Telegram, Workshop/)).toBeVisible();
+    expect(screen.getByText(/Spear · Telegram, Workshop/)).toBeVisible();
     expect(screen.queryByRole("button", { name: /create/i })).not.toBeInTheDocument();
   });
 

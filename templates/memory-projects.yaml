@@ -1,6 +1,6 @@
-# Memory project registry for Kai.
+# Memory project registry for Spear.
 #
-# Copy to memory-projects.yaml (or /etc/kai/memory-projects.yaml for
+# Copy to memory-projects.yaml (or /etc/spear/memory-projects.yaml for
 # protected installations) and customize.
 #
 # This registry maps workspace paths to memory authority boundaries.
@@ -43,11 +43,11 @@
 
 projects:
   # Example: enabled project with two roots
-  # - project_id: kai
-  #   display_name: Kai
+  # - project_id: spear
+  #   display_name: Spear
   #   workspace_roots:
-  #     - /Users/kai/Projects/kai
-  #     - /var/lib/kai/home/2114582497
+  #     - /Users/spear/Projects/spear
+  #     - /var/lib/spear/home/2114582497
   #   memory_enabled: true
   #   default_scope_for_new_facts: project
 
@@ -56,5 +56,5 @@ projects:
   # - project_id: experimental
   #   display_name: Experimental
   #   workspace_roots:
-  #     - /Users/kai/Projects/experimental
+  #     - /Users/spear/Projects/experimental
   #   memory_enabled: false

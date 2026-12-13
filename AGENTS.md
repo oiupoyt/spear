@@ -1,40 +1,25 @@
-# Kai
+# Spear — Coding Agent Guidelines
 
-Personal AI assistant accessed via Telegram. Python package at src/kai/.
+Spear is a pure Rust multi-backend agent bridge & Workshop collaboration platform (forked and rewritten from `dcellison/kai`), with an embedded React/TypeScript SPA in `workshop-client/`.
 
-## Development
+## Workspace Structure
 
-- Run: `make run` or `python -m kai`
-- Full backend/integration test: `make test` (pytest, more than 6000 tests)
-- Workshop-only validation: `make client-check`
-- Workshop live preview: `make workshop-dev` (foreground only; stop after review)
-- Lint: `make check` (ruff check + ruff format)
-- Config wizard: `make config`
-- Install: `make install` (the Makefile invokes `sudo`; never prefix this command with `sudo`)
+- `crates/spear-core`: Domain opaque IDs, event envelope & canonical hashing, config, protected config/isolation, internal API auth, TOTP, model registry, capability registry.
+- `crates/spear-store`: SQLite schema (96 Workshop migrations), append-only event store, projection builder, session & JSONL history stores.
+- `crates/spear-backends`: Persistent & one-shot drivers for Claude, Codex, Goose, OpenCode, and Pi, plus live model discovery and subprocess pooling.
+- `crates/spear-memory`: Pure-Rust SQLite vector memory store, local deterministic / HTTP embedders, extraction, consolidation, reconciliation, backup, and smoke CLI.
+- `crates/spear-workshop`: Workshop browser API (`/v1/*`), SSE event streams, enrollment grants & bearer sessions, delivery outbox, scheduler, coordinator, embedded static shell.
+- `crates/spear-integrations`: Loopback + LAN HTTP servers, SSRF-pinned external services proxy, GitHub webhooks/automation/PR review/issue triage, local `whisper-cli` transcription & `piper` TTS.
+- `crates/spear-telegram`: Optional Telegram Bot API client, webhook ingress (`/webhook/telegram`), polling loop, 24 slash commands, outbox worker (`telegram` feature on `spear-cli`).
+- `crates/spear-cli`: `spear` binary daemon, install CLI, TOTP CLI, memory admin CLI, Workshop operator CLI.
+- `workshop-client/`: React + TypeScript Workshop frontend compiled directly into `crates/spear-workshop/static/`.
 
-## Adding a New Env Var
+## Verification
 
-Follow the existing pattern exactly:
-1. Dataclass field in `config.py` (with default)
-2. Validated parsing in `load_config()` (try/except ValueError, SystemExit on bad input)
-3. Pass through `pool.py` to `claude.py` if it affects the inner Claude
-4. Prompt in `install.py` `_cmd_config()` (with validation loop)
-5. Document in `templates/.env`
-6. Add to `_CONFIG_ENV_VARS` list in `tests/test_config.py`
-
-## Key Patterns
-
-- `config.py` anchors all path resolution via `PROJECT_ROOT` and `DATA_DIR`
-- Inner Claude uses stream-json I/O, not interactive mode (auto-memory doesn't work)
-- Inner Claude CLI flags: verify with `claude --help` before use; use `--settings` for settings.json options
-- Pyright strict: use assert-narrowing for Optional, helper functions for @property returns
-
-## Don'ts
-
-- Don't manually re-register the Telegram webhook. Just restart the service.
-- Don't add features or refactor beyond what was asked.
-- Specification drafts are private operator artifacts. Never create or track them
-  inside this repository; use the operator's canonical Kai home `docs/specs/`
-  directory, or `/tmp` when no personal home is available.
-- Kai (the inner agent, on any backend) must NEVER modify source files in this repo. Read, review, and report only.
-- Don't push follow-up commits until the current CI run has completed.
+```bash
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets
+cargo test --workspace
+cargo test -p spear-cli --no-default-features
+cd workshop-client && npm run check
+```

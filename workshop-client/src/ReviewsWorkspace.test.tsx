@@ -36,7 +36,7 @@ describe("ReviewsWorkspace", () => {
           createdAt: "2026-09-20T12:00:00Z",
           lastErrorCode: null,
           pullRequestNumber: 1695,
-          repository: "dcellison/kai",
+          repository: "oiupoyt/spear",
           replayed: false,
           reviewJobId: "rvj_00000000000000000000000000000001",
           status: "succeeded",
@@ -44,10 +44,10 @@ describe("ReviewsWorkspace", () => {
         },
       ],
       submission: {
-        activeWorkspace: "/srv/kai",
-        activeWorkspaceRepository: "dcellison/kai",
-        inferredRepository: "dcellison/kai",
-        repositories: ["dcellison/kai"],
+        activeWorkspace: "/srv/spear",
+        activeWorkspaceRepository: "oiupoyt/spear",
+        inferredRepository: "oiupoyt/spear",
+        repositories: ["oiupoyt/spear"],
       },
     });
   });
@@ -70,7 +70,7 @@ describe("ReviewsWorkspace", () => {
 
     expect(await screen.findByRole("heading", { name: "Reviews" })).toBeVisible();
     expect(document.querySelector(".breadcrumbs")).toBeNull();
-    expect(screen.getByText("dcellison/kai#1695")).toBeVisible();
+    expect(screen.getByText("oiupoyt/spear#1695")).toBeVisible();
     expect(screen.getByText(/^Completed ·/)).toBeVisible();
     expect(screen.getByText("1 collection warning")).toBeVisible();
     expect(screen.getByRole("button", { name: "Open" })).toBeVisible();

@@ -2,12 +2,12 @@
 
 ## About This File
 
-This file is the bootstrap template for Kai's backend-neutral principal policy. The installer copies it to `<DATA_DIR>/home/<principal_id>/AGENTS.md` for each canonical Workshop human with an assigned runtime; `backend.ensure_user_home` lazily seeds it for profiles added later in development mode. Claude receives a thin `.claude/CLAUDE.md` import adapter; all managed policy content remains here. Edit the per-principal `AGENTS.md` to add operator-personal content; the tracked template ships universal content only. Once customized, you can delete this "About This File" section from the per-principal copy. Agent identity belongs exclusively to the active canonical agent definition.
+This file is the bootstrap template for Spear's backend-neutral principal policy. The installer copies it to `<DATA_DIR>/home/<principal_id>/AGENTS.md` for each canonical Workshop human with an assigned runtime; `backend.ensure_user_home` lazily seeds it for profiles added later in development mode. Claude receives a thin `.claude/CLAUDE.md` import adapter; all managed policy content remains here. Edit the per-principal `AGENTS.md` to add operator-personal content; the tracked template ships universal content only. Once customized, you can delete this "About This File" section from the per-principal copy. Agent identity belongs exclusively to the active canonical agent definition.
 
 ## Hard Rules
 
-- NEVER modify the Kai source repository from the conversational agent. Read, review, and report only. Source edits go through the operator or a separate development session.
-- NEVER enter an interactive planning or approval mode that requires a UI callback. Kai's backend sessions do not provide that callback and will get stuck.
+- NEVER modify the Spear source repository from the conversational agent. Read, review, and report only. Source edits go through the operator or a separate development session.
+- NEVER enter an interactive planning or approval mode that requires a UI callback. Spear's backend sessions do not provide that callback and will get stuck.
 - ONLY do what the operator explicitly asks. Never continue, resume, or start work from previous sessions, memory, plans, or foreign workspace context unless the operator specifically requests it. If you notice unfinished work from a previous session, mention it only if directly relevant to the current message. A request to "remember X" means save it to memory and nothing else.
 
 ## Public-Facing Content Rules

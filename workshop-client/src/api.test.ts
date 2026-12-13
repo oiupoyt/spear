@@ -384,7 +384,7 @@ function agentProvisioningPayload(
 
 function message(position: number, body = `Message ${position}`): Record<string, unknown> {
   return {
-    author_display_name: position % 2 ? "Daniel" : "Kai",
+    author_display_name: position % 2 ? "Daniel" : "Spear",
     author_kind: position % 2 ? "human" : "agent",
     author_principal_id: position % 2
       ? "prn_00000000000000000000000000000001"
@@ -506,9 +506,9 @@ function settingsPayload(overrides: Record<string, unknown> = {}): Record<string
       source: "runtime policy",
       default_value: 1800,
     },
-    workspace: "/srv/kai",
+    workspace: "/srv/spear",
     workspaces: [
-      { path: "/srv/kai", name: "Kai", current: true, home: false },
+      { path: "/srv/spear", name: "Spear", current: true, home: false },
     ],
     revision: "sws_current",
     capabilities: [
@@ -532,8 +532,8 @@ function runtimeLaneStatusPayload(): Record<string, unknown> {
     version: 1,
     channel_id: channelId,
     agent_id: agentId,
-    agent_name: "Kai",
-    agent_handle: "kai",
+    agent_name: "Spear",
+    agent_handle: "spear",
     sponsor_display_name: "Daniel",
     can_manage_runtime: false,
     backend: "codex",
@@ -606,7 +606,7 @@ function routingEligibilityPayload(
     channel_id: channelId,
     agent_id: "agt_00000000000000000000000000000001",
     runtime_profile_id: "rtp_00000000000000000000000000000001",
-    workspace: "/srv/kai",
+    workspace: "/srv/spear",
     candidates: [
       {
         option_id: "claude:anthropic",
@@ -656,7 +656,7 @@ function workspaceConfigPayload(
 ): Record<string, unknown> {
   return {
     version: 1,
-    workspace: "/srv/kai",
+    workspace: "/srv/spear",
     model: {
       value: "claude-sonnet-4-6",
       source: "runtime policy",
@@ -1075,7 +1075,7 @@ describe("Workshop client API", () => {
   });
 
   it("accepts canonical mention spans without reparsing display names", async () => {
-    const rawMessage = message(10, "Ask @kAi");
+    const rawMessage = message(10, "Ask @sPeAr");
     rawMessage.mentions = [
       {
         principal_id: "prn_00000000000000000000000000000002",
@@ -1157,7 +1157,7 @@ describe("Workshop client API", () => {
         total: 1,
         facts: [{
           claim_id: "mcl_2",
-          scope: { kind: "project", key: "kai" },
+          scope: { kind: "project", key: "spear" },
           state: "expired",
           revision_id: "mfr_gone",
           changed_at: "2026-09-21T10:00:00Z",
@@ -1184,7 +1184,7 @@ describe("Workshop client API", () => {
     });
     await expect(loadForgottenMemories("session-secret")).resolves.toMatchObject({
       total: 1,
-      items: [{ claimId: "mcl_2", state: "expired", reason: "Validity ended.", scope: { key: "kai" } }],
+      items: [{ claimId: "mcl_2", state: "expired", reason: "Validity ended.", scope: { key: "spear" } }],
     });
     await expect(loadMemoryConflict("session-secret", "mcl_1")).resolves.toMatchObject({
       authority: "canonical",
@@ -1296,7 +1296,7 @@ describe("Workshop client API", () => {
           by_source: { extracted: 1 },
           by_type: { fact: 1 },
           by_scope: { global: 1 },
-          allowed_projects: [{ project_id: "kai", display_name: "Kai" }],
+          allowed_projects: [{ project_id: "spear", display_name: "Spear" }],
           unresolved_conflicts: 2,
           projection_failures: 1,
         },
@@ -1304,7 +1304,7 @@ describe("Workshop client API", () => {
       Response.json({ version: 1, records: [memoryRecord()], next_cursor: null }),
       Response.json({
         version: 1,
-        active_project_id: "kai",
+        active_project_id: "spear",
         reason: "ok",
         hits: [
           {
@@ -1352,7 +1352,7 @@ describe("Workshop client API", () => {
       loadMemoryRecords("session-secret", {
         kind: "fact",
         lifecycle: "active",
-        projectId: "kai",
+        projectId: "spear",
         limit: 25,
         order: "oldest",
       }),
@@ -1366,7 +1366,7 @@ describe("Workshop client API", () => {
         tag: "preference",
       }),
     ).resolves.toMatchObject({
-      activeProjectId: "kai",
+      activeProjectId: "spear",
       hits: [{ record: { memoryId: "memory-1" }, adjustedScore: 0.8 }],
     });
     await expect(loadMemoryDetail("session-secret", "memory-1")).resolves.toMatchObject({
@@ -1382,7 +1382,7 @@ describe("Workshop client API", () => {
       result: null,
     });
     expect(fetchMock.mock.calls[1]?.[0]).toBe(
-      "/v1/memory/records?kind=fact&lifecycle=active&project_id=kai&limit=25&order=oldest",
+      "/v1/memory/records?kind=fact&lifecycle=active&project_id=spear&limit=25&order=oldest",
     );
     expect(fetchMock.mock.calls[2]?.[0]).toBe(
       "/v1/memory/search?tag=preference&scope=project&q=concise+output",
@@ -1524,7 +1524,7 @@ describe("Workshop client API", () => {
           },
           workspace: "/srv/home/workspaces/Research Notes",
           workspaces: [
-            { path: "/srv/kai", name: "Kai", current: false, home: false },
+            { path: "/srv/spear", name: "Spear", current: false, home: false },
             {
               path: "/srv/home/workspaces/Research Notes",
               name: "Research Notes",
@@ -1556,7 +1556,7 @@ describe("Workshop client API", () => {
         mutation: { operation: "create_workspace", changed: true },
         workspace: "/srv/home/workspaces/Research Notes",
         workspaces: [
-          { name: "Kai" },
+          { name: "Spear" },
           { name: "Research Notes" },
         ],
       },
@@ -1572,18 +1572,18 @@ describe("Workshop client API", () => {
 
   it("loads and mutates the canonical memory-project registry", async () => {
     const payload = {
-      active_project_id: "kai",
-      current_workspace: "/srv/kai",
+      active_project_id: "spear",
+      current_workspace: "/srv/spear",
       principal_id: "prn_00000000000000000000000000000001",
       projects: [{
         available: true,
         current: true,
-        display_name: "Kai",
-        project_id: "kai",
+        display_name: "Spear",
+        project_id: "spear",
         provenance: "operator_pinned",
         removable: false,
         state_version: null,
-        workspace_roots: ["/srv/kai"],
+        workspace_roots: ["/srv/spear"],
       }],
       revision: "mpr_current",
       runtime_profile_id: runtimeProfileId,
@@ -1610,8 +1610,8 @@ describe("Workshop client API", () => {
     vi.stubGlobal("fetch", fetchMock);
 
     await expect(loadMemoryProjects(session)).resolves.toMatchObject({
-      activeProjectId: "kai",
-      projects: [{ projectId: "kai", provenance: "operator_pinned" }],
+      activeProjectId: "spear",
+      projects: [{ projectId: "spear", provenance: "operator_pinned" }],
     });
     await expect(registerMemoryProject(session, "mpr_current", "research"))
       .resolves.toMatchObject({ mutation: { changed: true, projectId: "research" } });
@@ -1669,9 +1669,9 @@ describe("Workshop client API", () => {
     vi.stubGlobal("fetch", fetchMock);
 
     await expect(loadRuntimeLaneStatus(session)).resolves.toMatchObject({
-      agentHandle: "kai",
+      agentHandle: "spear",
       agentId,
-      agentName: "Kai",
+      agentName: "Spear",
       backend: "codex",
       canManageRuntime: false,
       channelId,
@@ -1743,13 +1743,13 @@ describe("Workshop client API", () => {
       vi.fn().mockResolvedValue(
         Response.json({
           ...runtimeLaneStatusPayload(),
-          workspace: "/var/lib/kai/home/scott",
+          workspace: "/var/lib/spear/home/scott",
         }),
       ),
     );
 
     await expect(loadRuntimeLaneStatus(session)).rejects.toThrow(
-      "Kai returned an inconsistent effective workspace.",
+      "Spear returned an inconsistent effective workspace.",
     );
   });
 
@@ -1822,7 +1822,7 @@ describe("Workshop client API", () => {
       routingEligibilityPayload({ candidates: [{ backend: "claude" }] }),
     ));
     await expect(loadRoutingEligibility(session, "coding")).rejects.toThrow(
-      "Kai returned unsupported routing candidate.",
+      "Spear returned unsupported routing candidate.",
     );
   });
 
@@ -2294,7 +2294,7 @@ describe("Workshop client API", () => {
     );
 
     await expect(loadMemoryRecords("session-secret")).rejects.toThrow(
-      "Kai returned an unsupported memory record.",
+      "Spear returned an unsupported memory record.",
     );
   });
 
@@ -2318,7 +2318,7 @@ describe("Workshop client API", () => {
 
     await moveMemoryScope("session-secret", "memory-1", {
       scope: "project",
-      projectId: "kai",
+      projectId: "spear",
     });
     await moveMemoriesScope("session-secret", ["memory-1", "memory-2"], {
       scope: "global",
@@ -2335,7 +2335,7 @@ describe("Workshop client API", () => {
     ]);
     expect(JSON.parse((fetchMock.mock.calls[0]?.[1] as RequestInit).body as string)).toEqual({
       scope: "project",
-      project_id: "kai",
+      project_id: "spear",
     });
     expect((fetchMock.mock.calls[2]?.[1] as RequestInit).method).toBe("DELETE");
   });
@@ -2363,7 +2363,7 @@ describe("Workshop client API", () => {
     await expect(createMemoryFact("session-secret", {
       content: "Explicit fact",
       tags: ["explicit"],
-      target: { scope: "project", projectId: "kai" },
+      target: { scope: "project", projectId: "spear" },
       requestId: "create-request",
     })).resolves.toMatchObject({ created: true, record: { memoryId: "memory-1" } });
     await expect(editMemory("session-secret", {
@@ -2380,7 +2380,7 @@ describe("Workshop client API", () => {
       content: "Explicit fact",
       tags: ["explicit"],
       scope: "project",
-      project_id: "kai",
+      project_id: "spear",
       request_id: "create-request",
     });
     expect(JSON.parse((fetchMock.mock.calls[1]?.[1] as RequestInit).body as string)).toEqual({
@@ -2445,7 +2445,7 @@ describe("Workshop client API", () => {
         workshops: [
           {
             workshop_id: "wsp_00000000000000000000000000000001",
-            name: "Kai Workshop",
+            name: "Spear Workshop",
             role: "admin",
             channels: [
               {
@@ -2465,8 +2465,8 @@ describe("Workshop client API", () => {
                     engaged_until: null,
                     lifecycle_state: "active",
                     memory_scope: "private",
-                    handle: "kai",
-                    name: "Kai",
+                    handle: "spear",
+                    name: "Spear",
                     runtime_profile_id:
                       "rtp_00000000000000000000000000000001",
                     sponsor_display_name: "Daniel",
@@ -2478,8 +2478,8 @@ describe("Workshop client API", () => {
                   {
                     principal_id: "prn_00000000000000000000000000000002",
                     kind: "agent",
-                    display_name: "Kai",
-                    handle: "kai",
+                    display_name: "Spear",
+                    handle: "spear",
                   },
                 ],
               },
@@ -2511,10 +2511,10 @@ describe("Workshop client API", () => {
                   available: true,
                   engaged: false,
                   engagedUntil: null,
-                  handle: "kai",
+                  handle: "spear",
                   lifecycleState: "active",
                   memoryScope: "private",
-                  name: "Kai",
+                  name: "Spear",
                   principalId: "prn_00000000000000000000000000000002",
                   runtimeProfileId:
                     "rtp_00000000000000000000000000000001",
@@ -2531,8 +2531,8 @@ describe("Workshop client API", () => {
               name: "Conversation",
               participants: [
                 {
-                  displayName: "Kai",
-                  handle: "kai",
+                  displayName: "Spear",
+                  handle: "spear",
                   kind: "agent",
                   principalId: "prn_00000000000000000000000000000002",
                 },
@@ -2540,7 +2540,7 @@ describe("Workshop client API", () => {
               role: "owner",
             },
           ],
-          name: "Kai Workshop",
+          name: "Spear Workshop",
           role: "admin",
           workshopId: "wsp_00000000000000000000000000000001",
         },
@@ -2801,8 +2801,8 @@ describe("Workshop client API", () => {
           {
             principal_id: "prn_00000000000000000000000000000002",
             kind: "agent",
-            display_name: "Kai",
-            handle: "kai",
+            display_name: "Spear",
+            handle: "spear",
           },
         ],
       }),
@@ -2822,8 +2822,8 @@ describe("Workshop client API", () => {
         {
           principalId: "prn_00000000000000000000000000000002",
           kind: "agent",
-          displayName: "Kai",
-          handle: "kai",
+          displayName: "Spear",
+          handle: "spear",
         },
       ],
     });
@@ -2935,7 +2935,7 @@ describe("Workshop client API", () => {
       runs: [],
     });
     await expect(
-      submitCommand(session, "browser-command-3", "@Kai and @Nova hello"),
+      submitCommand(session, "browser-command-3", "@Spear and @Nova hello"),
     ).resolves.toMatchObject({
       acceptance: "newly_accepted",
       messageId: "msg_00000000000000000000000000000002",
@@ -3210,7 +3210,7 @@ describe("Workshop client API", () => {
     const headers = new Headers(request[1].headers);
     expect(headers.get("Authorization")).toBe("Bearer session-secret");
     expect(headers.get("Last-Event-ID")).toBe("30");
-    expect(headers.get("X-Kai-Stream-ID")).toMatch(/^[0-9a-f]{32}$/);
+    expect(headers.get("X-Spear-Stream-ID")).toMatch(/^[0-9a-f]{32}$/);
   });
 
   it("applies live canonical reaction changes", async () => {
@@ -3324,7 +3324,7 @@ describe("Workshop client API", () => {
     );
 
     const request = fetchMock.mock.calls[0] as [string, RequestInit];
-    expect(new Headers(request[1].headers).get("X-Kai-Stream-ID")).toMatch(
+    expect(new Headers(request[1].headers).get("X-Spear-Stream-ID")).toMatch(
       /^[0-9a-f]{32}$/,
     );
   });
@@ -3554,7 +3554,7 @@ describe("Workshop client API", () => {
     }), { status: 200 })));
 
     await expect(loadAgentCreationOptions("session-secret")).rejects.toThrow(
-      "Kai returned unsupported agent creation options.",
+      "Spear returned unsupported agent creation options.",
     );
   });
 
@@ -3639,7 +3639,7 @@ describe("Workshop client API", () => {
       runtimeProfileId,
       timeoutSeconds: 300,
       workspace: "/srv/workspaces/home",
-    })).rejects.toThrow("Kai returned unsupported agent provisioning state.");
+    })).rejects.toThrow("Spear returned unsupported agent provisioning state.");
   });
 
   it("uses versioned agent lifecycle and enablement mutation contracts", async () => {
@@ -3883,7 +3883,7 @@ describe("Workshop client API", () => {
     );
     const headers = fetchMock.mock.calls[0][1]?.headers as Headers;
     expect(headers.get("Last-Event-ID")).toBe("95");
-    expect(headers.get("X-Kai-Stream-ID")).toMatch(/:agents$/);
+    expect(headers.get("X-Spear-Stream-ID")).toMatch(/:agents$/);
   });
 
   it("loads and mutates the canonical Mentions inbox with channel counts", async () => {
@@ -4008,7 +4008,7 @@ describe("Workshop client API", () => {
     }), { status: 200 })));
 
     await expect(loadHumanNotifications("session-secret")).rejects.toThrow(
-      "Kai returned an unsupported Mentions inbox.",
+      "Spear returned an unsupported Mentions inbox.",
     );
   });
 
@@ -4067,7 +4067,7 @@ describe("Workshop client API", () => {
     );
     const headers = fetchMock.mock.calls[0][1]?.headers as Headers;
     expect(headers.get("Last-Event-ID")).toBe("79");
-    expect(headers.get("X-Kai-Stream-ID")).toMatch(/:mentions$/);
+    expect(headers.get("X-Spear-Stream-ID")).toMatch(/:mentions$/);
   });
 
   it("streams same-position principal changes through one multiplexed connection", async () => {
@@ -4188,7 +4188,7 @@ describe("Workshop client API", () => {
     expect(path).toBe("/v1/client/events");
     const headers = options.headers as Headers;
     expect(headers.get("Last-Event-ID")).toBe("79");
-    expect(headers.get("X-Kai-Stream-ID")).toMatch(/:principal$/);
+    expect(headers.get("X-Spear-Stream-ID")).toMatch(/:principal$/);
   });
 
   it("loads, advances, and streams canonical channel unread state", async () => {
@@ -4286,7 +4286,7 @@ describe("Workshop client API", () => {
       "/v1/client/unread/events?after_position=80",
     ]);
     const headers = fetchMock.mock.calls[2][1]?.headers as Headers;
-    expect(headers.get("X-Kai-Stream-ID")).toMatch(/:unread$/);
+    expect(headers.get("X-Spear-Stream-ID")).toMatch(/:unread$/);
   });
 
   it("loads and mutates canonical followed-thread unread state", async () => {

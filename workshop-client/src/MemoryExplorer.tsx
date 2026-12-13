@@ -571,7 +571,7 @@ function MemoryDetailPane({
       <section className="memory-detail-section recall-preview">
         <p className="memory-section-label">Agent recall preview</p>
         <p>
-          This compact record—not the rich stored episode above—is what Kai can
+          This compact record—not the rich stored episode above—is what Spear can
           place in an agent prompt when this memory is recalled.
         </p>
         <pre>{detail.compactRecall}</pre>

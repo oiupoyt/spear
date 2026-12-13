@@ -1,10 +1,10 @@
-# Per-workspace configuration for Kai.
+# Per-workspace configuration for Spear.
 #
-# Copy to workspaces.yaml (or /etc/kai/workspaces.yaml for protected
+# Copy to workspaces.yaml (or /etc/spear/workspaces.yaml for protected
 # installations) and customize.
 #
 # All fields except path are optional. Unset fields use the global
-# defaults from .env / /etc/kai/env.
+# defaults from .env / /etc/spear/env.
 
 workspaces:
   # Example: heavy-duty workspace with Opus and a generous timeout
@@ -21,7 +21,7 @@ workspaces:
   # - path: ~/projects/data-pipeline
   #   claude:
   #     model: sonnet
-  #     env_file: ~/projects/data-pipeline/.env.kai
+  #     env_file: ~/projects/data-pipeline/.env.spear
 
   # Example: env_file as a base with inline overrides on top
   # - path: ~/projects/staging
@@ -38,4 +38,4 @@ workspaces:
   # Example: workspace with a system prompt from a file
   # - path: ~/projects/firmware
   #   claude:
-  #     system_prompt_file: /etc/kai/prompts/firmware.txt
+  #     system_prompt_file: /etc/spear/prompts/firmware.txt

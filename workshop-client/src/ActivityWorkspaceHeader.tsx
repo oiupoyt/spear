@@ -14,7 +14,7 @@ export function ActivityWorkspaceHeader({
   title: string;
 }): React.JSX.Element {
   // Same one-line bar as the conversation header: the title is styled like
-  // the sidebar's "Kai Workshop" label and centered, with no breadcrumb.
+  // the sidebar's "Spear Workshop" label and centered, with no breadcrumb.
   return (
     <header className="conversation-header activity-workspace-header">
       <h2>

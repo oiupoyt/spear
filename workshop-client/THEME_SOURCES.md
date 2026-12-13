@@ -1,6 +1,6 @@
 # Workshop theme sources
 
-Kai Workshop maps curated source palettes onto its semantic color-token
+Spear Workshop maps curated source palettes onto its semantic color-token
 contract. The source palettes provide each theme's identity; a small number of
 foreground tones are adjusted within the source hue family where the original
 syntax color would not meet Workshop's WCAG contrast target as interface text.
@@ -26,7 +26,7 @@ The source revisions below were recorded on 2026-08-27.
   accent, and syntax colors.
 - When a named source color is too low-contrast for normal-sized interface text,
   Workshop uses a lighter dark-theme tone or darker light-theme tone in the
-  same hue family. These adaptations are part of Kai's semantic mapping, not a
+  same hue family. These adaptations are part of Spear's semantic mapping, not a
   claim that the adjusted value is an upstream palette constant.
 - Borders and shadows are derived from the mapped foreground and background
   scales. They are structural UI treatments rather than source syntax colors.

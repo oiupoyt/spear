@@ -1,8 +1,10 @@
-# Check for outdated or vulnerable pip dependencies weekly.
-# Opens PRs against main when updates are available.
 version: 2
 updates:
-  - package-ecosystem: pip
+  - package-ecosystem: cargo
     directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directory: /workshop-client
     schedule:
       interval: weekly

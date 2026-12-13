@@ -725,7 +725,7 @@ export async function loadNavigation(token: string): Promise<WorkshopNavigation>
         !HUMAN_HANDLE_PATTERN.test(payload.principal.handle))) ||
     !Array.isArray(payload.workshops)
   ) {
-    throw new Error("Kai returned unsupported Workshop navigation.");
+    throw new Error("Spear returned unsupported Workshop navigation.");
   }
 
   const workshops = payload.workshops.map((rawWorkshop) => {
@@ -737,7 +737,7 @@ export async function loadNavigation(token: string): Promise<WorkshopNavigation>
       typeof rawWorkshop.role !== "string" ||
       !Array.isArray(rawWorkshop.channels)
     ) {
-      throw new Error("Kai returned unsupported Workshop navigation.");
+      throw new Error("Spear returned unsupported Workshop navigation.");
     }
     const channels = rawWorkshop.channels.map((rawChannel) => {
       if (
@@ -769,7 +769,7 @@ export async function loadNavigation(token: string): Promise<WorkshopNavigation>
         !Array.isArray(rawChannel.agents) ||
         !Array.isArray(rawChannel.participants)
       ) {
-        throw new Error("Kai returned unsupported Workshop navigation.");
+        throw new Error("Spear returned unsupported Workshop navigation.");
       }
       const agents = rawChannel.agents.map((rawAgent) => {
         if (
@@ -798,7 +798,7 @@ export async function loadNavigation(token: string): Promise<WorkshopNavigation>
           typeof rawAgent.handle !== "string" ||
           !HUMAN_HANDLE_PATTERN.test(rawAgent.handle)
         ) {
-          throw new Error("Kai returned unsupported Workshop navigation.");
+          throw new Error("Spear returned unsupported Workshop navigation.");
         }
         return {
           agentId: rawAgent.agent_id,
@@ -826,7 +826,7 @@ export async function loadNavigation(token: string): Promise<WorkshopNavigation>
             (typeof rawParticipant.handle !== "string" ||
               !HUMAN_HANDLE_PATTERN.test(rawParticipant.handle)))
         ) {
-          throw new Error("Kai returned unsupported Workshop navigation.");
+          throw new Error("Spear returned unsupported Workshop navigation.");
         }
         return {
           ...(rawParticipant.kind === "human"
@@ -915,11 +915,11 @@ export async function loadWorkshopCapabilities(
     typeof payload.context.workspace !== "boolean" ||
     !Array.isArray(payload.capabilities)
   ) {
-    throw new Error("Kai returned unsupported action metadata.");
+    throw new Error("Spear returned unsupported action metadata.");
   }
   const capabilities = payload.capabilities.map(parseCapability);
   if (capabilities.some((capability) => capability === null)) {
-    throw new Error("Kai returned unsupported action metadata.");
+    throw new Error("Spear returned unsupported action metadata.");
   }
   return {
     capabilities: capabilities as WorkshopCapabilityAvailability[],
@@ -971,7 +971,7 @@ export async function loadWebhookDiagnostics(
     !Array.isArray(payload.guidance) ||
     !payload.guidance.every((item) => typeof item === "string")
   ) {
-    throw new Error("Kai returned unsupported webhook diagnostics.");
+    throw new Error("Spear returned unsupported webhook diagnostics.");
   }
   const rawDeliveries = payload.deliveries;
   const endpoints = payload.endpoints.map((endpoint) => {
@@ -1007,7 +1007,7 @@ export async function loadWebhookDiagnostics(
       (rawDeliveries[field] as number) >= 0
     ))
   ) {
-    throw new Error("Kai returned unsupported webhook diagnostics.");
+    throw new Error("Spear returned unsupported webhook diagnostics.");
   }
   return {
     deliveries: {
@@ -1525,7 +1525,7 @@ async function agentMutation(
     ? parseAgentDefinition(payload.agent)
     : null;
   if (!agent) {
-    throw new Error("Kai returned an unsupported agent definition.");
+    throw new Error("Spear returned an unsupported agent definition.");
   }
   return agent;
 }
@@ -1548,7 +1548,7 @@ async function enablementMutation(
     ? parseAgentEnablement(payload.agent)
     : null;
   if (!agent) {
-    throw new Error("Kai returned unsupported agent enablement state.");
+    throw new Error("Spear returned unsupported agent enablement state.");
   }
   return agent;
 }
@@ -1565,11 +1565,11 @@ export async function loadAgentDefinitions(
     throw new Error(safeErrorMessage(payload, "Could not load agents."));
   }
   if (!isRecord(payload) || payload.version !== 1 || !Array.isArray(payload.agents)) {
-    throw new Error("Kai returned unsupported agent definitions.");
+    throw new Error("Spear returned unsupported agent definitions.");
   }
   const agents = payload.agents.map(parseAgentDefinition);
   if (agents.some((agent) => agent === null)) {
-    throw new Error("Kai returned unsupported agent definitions.");
+    throw new Error("Spear returned unsupported agent definitions.");
   }
   return agents as WorkshopAgentDefinition[];
 }
@@ -1589,7 +1589,7 @@ export async function loadAgentCreationOptions(
     ? parseAgentCreationOptions(payload.creation_options)
     : null;
   if (!options) {
-    throw new Error("Kai returned unsupported agent creation options.");
+    throw new Error("Spear returned unsupported agent creation options.");
   }
   return options;
 }
@@ -1687,7 +1687,7 @@ export async function loadAgentProvisioningSetups(
     throw new Error(safeErrorMessage(payload, "Could not load saved agent setup."));
   }
   if (!isRecord(payload) || payload.version !== 1 || !Array.isArray(payload.setups)) {
-    throw new Error("Kai returned unsupported saved agent setup state.");
+    throw new Error("Spear returned unsupported saved agent setup state.");
   }
   const setups = payload.setups.map((value): AgentProvisioningSetup | null => {
     if (!isRecord(value)) return null;
@@ -1696,7 +1696,7 @@ export async function loadAgentProvisioningSetups(
     return provisioning && input ? { input, provisioning } : null;
   });
   if (setups.some((setup) => setup === null)) {
-    throw new Error("Kai returned unsupported saved agent setup state.");
+    throw new Error("Spear returned unsupported saved agent setup state.");
   }
   return setups as AgentProvisioningSetup[];
 }
@@ -1749,7 +1749,7 @@ export async function provisionAgent(
     ? parseAgentProvisioning(payload.provisioning)
     : null;
   if (!provisioning) {
-    throw new Error("Kai returned unsupported agent provisioning state.");
+    throw new Error("Spear returned unsupported agent provisioning state.");
   }
   return provisioning;
 }
@@ -1766,11 +1766,11 @@ export async function loadAgentEnablements(
     throw new Error(safeErrorMessage(payload, "Could not load agent access."));
   }
   if (!isRecord(payload) || payload.version !== 1 || !Array.isArray(payload.agents)) {
-    throw new Error("Kai returned unsupported agent enablement state.");
+    throw new Error("Spear returned unsupported agent enablement state.");
   }
   const agents = payload.agents.map(parseAgentEnablement);
   if (agents.some((agent) => agent === null)) {
-    throw new Error("Kai returned unsupported agent enablement state.");
+    throw new Error("Spear returned unsupported agent enablement state.");
   }
   return agents as WorkshopAgentEnablement[];
 }
@@ -1839,7 +1839,7 @@ async function collaborationPolicyResponse(
   const policy = isRecord(payload) && payload.version === 1
     ? parseCollaborationPolicy(payload.policy)
     : null;
-  if (!policy) throw new Error("Kai returned unsupported collaboration policy.");
+  if (!policy) throw new Error("Spear returned unsupported collaboration policy.");
   return policy;
 }
 
@@ -2027,7 +2027,7 @@ async function standingParticipationResponse(
   const snapshot = isRecord(payload) && payload.version === 1
     ? parseStandingParticipation(payload.standing_participation, channelId)
     : null;
-  if (!snapshot) throw new Error("Kai returned unsupported standing-participation state.");
+  if (!snapshot) throw new Error("Spear returned unsupported standing-participation state.");
   return snapshot;
 }
 
@@ -2299,7 +2299,7 @@ export async function createChannel(
     typeof payload.channel.channel_id !== "string" ||
     !CHANNEL_PATTERN.test(payload.channel.channel_id)
   ) {
-    throw new Error("Kai returned an unsupported channel creation response.");
+    throw new Error("Spear returned an unsupported channel creation response.");
   }
   return payload.channel.channel_id;
 }
@@ -2348,11 +2348,11 @@ export async function loadWorkshopHumans(
     payload.workshop_id !== workshopId ||
     !Array.isArray(payload.humans)
   ) {
-    throw new Error("Kai returned unsupported Workshop people.");
+    throw new Error("Spear returned unsupported Workshop people.");
   }
   const humans = payload.humans.map(parseHumanPeer);
   if (humans.some((human) => human === null)) {
-    throw new Error("Kai returned unsupported Workshop people.");
+    throw new Error("Spear returned unsupported Workshop people.");
   }
   return humans as WorkshopHumanPeer[];
 }
@@ -2399,7 +2399,7 @@ export async function startHumanConversation(
     !peer ||
     peer.principalId !== principalId
   ) {
-    throw new Error("Kai returned an unsupported human conversation response.");
+    throw new Error("Spear returned an unsupported human conversation response.");
   }
   return {
     channelId: rawConversation.channel_id,
@@ -2566,12 +2566,12 @@ export async function loadChannelMembers(
     !Array.isArray(payload.members) ||
     !Array.isArray(payload.eligible_humans)
   ) {
-    throw new Error("Kai returned unsupported channel membership state.");
+    throw new Error("Spear returned unsupported channel membership state.");
   }
   const members = payload.members.map(parseHumanChannelMember);
   const eligibleHumans = payload.eligible_humans.map(parseHumanChannelMember);
   if (members.some((member) => member === null) || eligibleHumans.some((member) => member === null)) {
-    throw new Error("Kai returned unsupported channel membership state.");
+    throw new Error("Spear returned unsupported channel membership state.");
   }
   return {
     archived: payload.archived,
@@ -2738,7 +2738,7 @@ export async function setMessageReaction(
   }
   const reactions = parseReactions(payload.reactions);
   if (reactions === null) {
-    throw new Error("Kai returned an unsupported reaction response.");
+    throw new Error("Spear returned an unsupported reaction response.");
   }
   return reactions;
 }
@@ -2776,7 +2776,7 @@ export async function loadMessageReactors(
       typeof item.display_name !== "string" ||
       (item.handle !== null && typeof item.handle !== "string")
     ) {
-      throw new Error("Kai returned unsupported reaction participants.");
+      throw new Error("Spear returned unsupported reaction participants.");
     }
     return {
       displayName: item.display_name,
@@ -2786,7 +2786,7 @@ export async function loadMessageReactors(
     };
   });
   if (reactors.length > (payload.total as number)) {
-    throw new Error("Kai returned unsupported reaction participants.");
+    throw new Error("Spear returned unsupported reaction participants.");
   }
   return {
     reactors,
@@ -2797,7 +2797,7 @@ export async function loadMessageReactors(
 
 function parseEditableCapabilities(value: unknown): WorkshopEditableCapability[] {
   if (!Array.isArray(value)) {
-    throw new Error("Kai returned unsupported settings capabilities.");
+    throw new Error("Spear returned unsupported settings capabilities.");
   }
   return value.map((raw) => {
     if (
@@ -2814,7 +2814,7 @@ function parseEditableCapabilities(value: unknown): WorkshopEditableCapability[]
       (raw.minimum !== null && !Number.isSafeInteger(raw.minimum)) ||
       (raw.maximum !== null && !Number.isSafeInteger(raw.maximum))
     ) {
-      throw new Error("Kai returned unsupported settings capabilities.");
+      throw new Error("Spear returned unsupported settings capabilities.");
     }
     return {
       choices: raw.choices as string[] | null,
@@ -2841,7 +2841,7 @@ function parseSettingsMutation(value: unknown): WorkshopSettingsMutation | null 
     ) ||
     typeof value.provider_session_invalidated !== "boolean"
   ) {
-    throw new Error("Kai returned an unsupported settings mutation result.");
+    throw new Error("Spear returned an unsupported settings mutation result.");
   }
   return {
     changed: value.changed,
@@ -2879,7 +2879,7 @@ function parseSettingsWorkspace(
     !Array.isArray(payload.workspaces) ||
     (payload.model_options !== null && !Array.isArray(payload.model_options))
   ) {
-    throw new Error("Kai returned unsupported settings and workspace state.");
+    throw new Error("Spear returned unsupported settings and workspace state.");
   }
   const workspaces = payload.workspaces.map((rawWorkspace) => {
     if (
@@ -2890,7 +2890,7 @@ function parseSettingsWorkspace(
       typeof rawWorkspace.home !== "boolean" ||
       (rawWorkspace.deletable !== undefined && typeof rawWorkspace.deletable !== "boolean")
     ) {
-      throw new Error("Kai returned unsupported workspace state.");
+      throw new Error("Spear returned unsupported workspace state.");
     }
     return {
       current: rawWorkspace.current,
@@ -2908,7 +2908,7 @@ function parseSettingsWorkspace(
       typeof rawBackend.provider !== "string" ||
       typeof rawBackend.current !== "boolean"
     ) {
-      throw new Error("Kai returned unsupported backend policy.");
+      throw new Error("Spear returned unsupported backend policy.");
     }
     return {
       backend: rawBackend.backend,
@@ -2930,7 +2930,7 @@ function parseSettingsWorkspace(
           typeof rawModel.selectable !== "boolean" ||
           typeof rawModel.retained !== "boolean"
         ) {
-          throw new Error("Kai returned unsupported model options.");
+          throw new Error("Spear returned unsupported model options.");
         }
         return {
           displayName: rawModel.display_name,
@@ -2954,7 +2954,7 @@ function parseSettingsWorkspace(
       (rawCatalogue.error_code !== null && typeof rawCatalogue.error_code !== "string") ||
       (rawCatalogue.error_detail !== null && typeof rawCatalogue.error_detail !== "string"))
   ) {
-    throw new Error("Kai returned unsupported model catalogue status.");
+    throw new Error("Spear returned unsupported model catalogue status.");
   }
   return {
     backend: payload.backend,
@@ -3003,7 +3003,7 @@ function parseWorkspaceGrants(payload: unknown): WorkshopWorkspaceGrants {
     !Array.isArray(payload.grants) ||
     !(payload.mutation === undefined || isRecord(payload.mutation))
   ) {
-    throw new Error("Kai returned unsupported workspace grant state.");
+    throw new Error("Spear returned unsupported workspace grant state.");
   }
   const grants = payload.grants.map((rawGrant) => {
     if (
@@ -3015,7 +3015,7 @@ function parseWorkspaceGrants(payload: unknown): WorkshopWorkspaceGrants {
       typeof rawGrant.current !== "boolean" ||
       typeof rawGrant.removable !== "boolean"
     ) {
-      throw new Error("Kai returned unsupported workspace grant state.");
+      throw new Error("Spear returned unsupported workspace grant state.");
     }
     return {
       available: rawGrant.available,
@@ -3033,7 +3033,7 @@ function parseWorkspaceGrants(payload: unknown): WorkshopWorkspaceGrants {
       typeof payload.mutation.path !== "string" ||
       typeof payload.mutation.changed !== "boolean"
     ) {
-      throw new Error("Kai returned unsupported workspace grant mutation.");
+      throw new Error("Spear returned unsupported workspace grant mutation.");
     }
     mutation = { changed: payload.mutation.changed, path: payload.mutation.path };
   }
@@ -3064,7 +3064,7 @@ function parseRoutingEligibility(payload: unknown): WorkshopRoutingEligibility {
     !payload.required_capabilities.every((item) => typeof item === "string") ||
     !Array.isArray(payload.candidates)
   ) {
-    throw new Error("Kai returned unsupported routing eligibility.");
+    throw new Error("Spear returned unsupported routing eligibility.");
   }
   const candidates = payload.candidates.map((rawCandidate) => {
     if (
@@ -3081,7 +3081,7 @@ function parseRoutingEligibility(payload: unknown): WorkshopRoutingEligibility {
       !Array.isArray(rawCandidate.capabilities) ||
       !Array.isArray(rawCandidate.reasons)
     ) {
-      throw new Error("Kai returned unsupported routing candidate.");
+      throw new Error("Spear returned unsupported routing candidate.");
     }
     const capabilities = rawCandidate.capabilities.map((rawCapability) => {
       if (
@@ -3092,7 +3092,7 @@ function parseRoutingEligibility(payload: unknown): WorkshopRoutingEligibility {
         !["supported", "unsupported", "unknown"].includes(String(rawCapability.support)) ||
         typeof rawCapability.evidence !== "string"
       ) {
-        throw new Error("Kai returned unsupported routing capability evidence.");
+        throw new Error("Spear returned unsupported routing capability evidence.");
       }
       return {
         capability: rawCapability.capability as WorkshopRoutingEligibility["candidates"][number]["capabilities"][number]["capability"],
@@ -3106,7 +3106,7 @@ function parseRoutingEligibility(payload: unknown): WorkshopRoutingEligibility {
         typeof rawReason.code !== "string" ||
         typeof rawReason.detail !== "string"
       ) {
-        throw new Error("Kai returned unsupported routing eligibility reason.");
+        throw new Error("Spear returned unsupported routing eligibility reason.");
       }
       return { code: rawReason.code, detail: rawReason.detail };
     });
@@ -3146,7 +3146,7 @@ function parseRoutingPolicy(payload: unknown): WorkshopRoutingPolicy {
     !RUNTIME_PROFILE_PATTERN.test(payload.runtime_profile_id) ||
     !Array.isArray(payload.entries)
   ) {
-    throw new Error("Kai returned an unsupported routing policy.");
+    throw new Error("Spear returned an unsupported routing policy.");
   }
   const entries = payload.entries.map((rawEntry) => {
     if (
@@ -3160,7 +3160,7 @@ function parseRoutingPolicy(payload: unknown): WorkshopRoutingPolicy {
       !Array.isArray(rawEntry.eligible_option_ids) ||
       !rawEntry.eligible_option_ids.every((item) => typeof item === "string")
     ) {
-      throw new Error("Kai returned an unsupported routing policy entry.");
+      throw new Error("Spear returned an unsupported routing policy entry.");
     }
     return {
       authorizedOptionIds: rawEntry.authorized_option_ids,
@@ -3202,7 +3202,7 @@ function parseRoutingDecision(payload: unknown): WorkshopRunRoutingDecision | nu
     typeof payload.evidence_version !== "number" ||
     typeof payload.decided_at !== "string"
   ) {
-    throw new Error("Kai returned an unsupported routing decision.");
+    throw new Error("Spear returned an unsupported routing decision.");
   }
   return {
     backend: payload.backend,
@@ -3230,7 +3230,7 @@ function parseModelCatalogue(payload: unknown): WorkshopModelCatalogue {
     !Array.isArray(payload.models) ||
     (payload.refresh !== null && !isRecord(payload.refresh))
   ) {
-    throw new Error("Kai returned an unsupported model catalogue.");
+    throw new Error("Spear returned an unsupported model catalogue.");
   }
   const models = payload.models.map((rawModel) => {
     if (
@@ -3245,7 +3245,7 @@ function parseModelCatalogue(payload: unknown): WorkshopModelCatalogue {
       || !Array.isArray(rawModel.sources)
       || rawModel.sources.some((source) => typeof source !== "string")
     ) {
-      throw new Error("Kai returned unsupported model catalogue entries.");
+      throw new Error("Spear returned unsupported model catalogue entries.");
     }
     return {
       displayName: rawModel.display_name,
@@ -3269,7 +3269,7 @@ function parseModelCatalogue(payload: unknown): WorkshopModelCatalogue {
       (refresh.error_code !== null && typeof refresh.error_code !== "string") ||
       (refresh.error_detail !== null && typeof refresh.error_detail !== "string"))
   ) {
-    throw new Error("Kai returned unsupported model refresh status.");
+    throw new Error("Spear returned unsupported model refresh status.");
   }
   return {
     lastKnownGood: payload.last_known_good,
@@ -3311,7 +3311,7 @@ function parseGitHubSettings(payload: unknown): WorkshopGitHubSettings {
         typeof payload.mutation.operation !== "string" ||
         typeof payload.mutation.changed !== "boolean"))
   ) {
-    throw new Error("Kai returned unsupported GitHub settings.");
+    throw new Error("Spear returned unsupported GitHub settings.");
   }
   const repositories = payload.repositories.map((value) => {
     if (
@@ -3320,7 +3320,7 @@ function parseGitHubSettings(payload: unknown): WorkshopGitHubSettings {
       typeof value.source !== "string" ||
       typeof value.automation_authorized !== "boolean"
     ) {
-      throw new Error("Kai returned unsupported GitHub repository settings.");
+      throw new Error("Spear returned unsupported GitHub repository settings.");
     }
     return {
       automationAuthorized: value.automation_authorized,
@@ -3368,7 +3368,7 @@ function parseNotificationPreferences(
         typeof payload.mutation.operation !== "string" ||
         typeof payload.mutation.changed !== "boolean"))
   ) {
-    throw new Error("Kai returned unsupported notification preferences.");
+    throw new Error("Spear returned unsupported notification preferences.");
   }
   const destinations = payload.destinations.map((value) => {
     if (
@@ -3379,7 +3379,7 @@ function parseNotificationPreferences(
       !Array.isArray(value.supported_classes) ||
       value.supported_classes.some((item) => item !== "github" && item !== "generic")
     ) {
-      throw new Error("Kai returned an unsupported notification destination.");
+      throw new Error("Spear returned an unsupported notification destination.");
     }
     return {
       choiceId: value.choice_id,
@@ -3400,7 +3400,7 @@ function parseNotificationPreferences(
       typeof value.editable !== "boolean" ||
       typeof value.resettable !== "boolean"
     ) {
-      throw new Error("Kai returned an unsupported integration preference.");
+      throw new Error("Spear returned an unsupported integration preference.");
     }
     return {
       destinationChoiceId: value.destination_choice_id,
@@ -3448,7 +3448,7 @@ function parseChannelNotificationPolicy(payload: unknown): WorkshopChannelNotifi
         typeof payload.mutation.operation !== "string" ||
         typeof payload.mutation.changed !== "boolean"))
   ) {
-    throw new Error("Kai returned unsupported channel notification policy.");
+    throw new Error("Spear returned unsupported channel notification policy.");
   }
   const channels = payload.channels.map((value) => {
     if (
@@ -3458,7 +3458,7 @@ function parseChannelNotificationPolicy(payload: unknown): WorkshopChannelNotifi
       !validLevel(value.level) ||
       typeof value.source !== "string"
     ) {
-      throw new Error("Kai returned an unsupported channel notification setting.");
+      throw new Error("Spear returned an unsupported channel notification setting.");
     }
     return {
       channelId: value.channel_id,
@@ -3475,7 +3475,7 @@ function parseChannelNotificationPolicy(payload: unknown): WorkshopChannelNotifi
       typeof value.enabled !== "boolean" ||
       typeof value.source !== "string"
     ) {
-      throw new Error("Kai returned an unsupported adapter notification setting.");
+      throw new Error("Spear returned an unsupported adapter notification setting.");
     }
     return {
       displayName: value.display_name,
@@ -3520,16 +3520,16 @@ function parseClientPreferences(payload: unknown): WorkshopClientPreferences {
         typeof payload.mutation.operation !== "string" ||
         typeof payload.mutation.changed !== "boolean"))
   ) {
-    throw new Error("Kai returned unsupported client preferences.");
+    throw new Error("Spear returned unsupported client preferences.");
   }
   const modes = payload.voice_output.modes;
   if (modes.some((value) =>
     value !== "off" && value !== "text_and_voice" && value !== "voice_only")) {
-    throw new Error("Kai returned an unsupported client voice mode.");
+    throw new Error("Spear returned an unsupported client voice mode.");
   }
   const voices = payload.voice_output.voices.map((value) => {
     if (!isRecord(value) || typeof value.value !== "string" || typeof value.display_name !== "string") {
-      throw new Error("Kai returned an unsupported client voice.");
+      throw new Error("Spear returned an unsupported client voice.");
     }
     return { value: value.value, displayName: value.display_name };
   });
@@ -3543,7 +3543,7 @@ function parseClientPreferences(payload: unknown): WorkshopClientPreferences {
       typeof value.voice_name !== "string" ||
       typeof value.editable !== "boolean"
     ) {
-      throw new Error("Kai returned unsupported client-binding preferences.");
+      throw new Error("Spear returned unsupported client-binding preferences.");
     }
     return {
       choiceId: value.choice_id,
@@ -3584,7 +3584,7 @@ function parseAppearancePreferences(payload: unknown): WorkshopAppearancePrefere
         typeof payload.mutation.operation !== "string" ||
         typeof payload.mutation.changed !== "boolean"))
   ) {
-    throw new Error("Kai returned unsupported appearance preferences.");
+    throw new Error("Spear returned unsupported appearance preferences.");
   }
   const themes = payload.themes.map((value) => {
     if (
@@ -3593,7 +3593,7 @@ function parseAppearancePreferences(payload: unknown): WorkshopAppearancePrefere
       typeof value.display_name !== "string" ||
       (value.color_scheme !== "dark" && value.color_scheme !== "light")
     ) {
-      throw new Error("Kai returned an unsupported Workshop theme.");
+      throw new Error("Spear returned an unsupported Workshop theme.");
     }
     return {
       colorScheme: value.color_scheme as "dark" | "light",
@@ -3630,7 +3630,7 @@ function parseHumanProfile(payload: unknown): WorkshopHumanProfile {
         typeof payload.mutation.changed !== "boolean" ||
         typeof payload.mutation.replayed !== "boolean"))
   ) {
-    throw new Error("Kai returned an unsupported human profile.");
+    throw new Error("Spear returned an unsupported human profile.");
   }
   return {
     avatar: parseHumanAvatarDescriptor(payload.avatar, payload.principal_id),
@@ -3661,11 +3661,11 @@ function parseHumanAvatar(payload: unknown): WorkshopHumanAvatar {
         typeof payload.mutation.changed !== "boolean" ||
         typeof payload.mutation.replayed !== "boolean"))
   ) {
-    throw new Error("Kai returned an unsupported human avatar.");
+    throw new Error("Spear returned an unsupported human avatar.");
   }
   const descriptor = parseHumanAvatarDescriptor(payload, payload.principal_id);
   if (descriptor.active !== payload.active || descriptor.stateVersion !== payload.state_version) {
-    throw new Error("Kai returned an unsupported human avatar.");
+    throw new Error("Spear returned an unsupported human avatar.");
   }
   const metadata = [payload.media_type, payload.byte_size, payload.width, payload.height, payload.sha256];
   if (payload.active) {
@@ -3680,10 +3680,10 @@ function parseHumanAvatar(payload: unknown): WorkshopHumanAvatar {
       typeof payload.sha256 !== "string" ||
       !/^[0-9a-f]{64}$/.test(payload.sha256)
     ) {
-      throw new Error("Kai returned an unsupported human avatar.");
+      throw new Error("Spear returned an unsupported human avatar.");
     }
   } else if (metadata.some((value) => value !== null)) {
-    throw new Error("Kai returned an unsupported human avatar.");
+    throw new Error("Spear returned an unsupported human avatar.");
   }
   return {
     ...descriptor,
@@ -3737,7 +3737,7 @@ function parseWorkspaceConfig(payload: unknown): WorkshopWorkspaceConfig {
     !Array.isArray(payload.override_fields) ||
     payload.override_fields.some((item) => typeof item !== "string")
   ) {
-    throw new Error("Kai returned unsupported workspace settings state.");
+    throw new Error("Spear returned unsupported workspace settings state.");
   }
   return {
     capabilities: parseEditableCapabilities(payload.capabilities),
@@ -3808,7 +3808,7 @@ function parseMemoryProjectRegistry(payload: unknown): WorkshopMemoryProjectRegi
       typeof payload.mutation.note !== "string"
     ))
   ) {
-    throw new Error("Kai returned unsupported memory-project registry state.");
+    throw new Error("Spear returned unsupported memory-project registry state.");
   }
   return {
     activeProjectId: payload.active_project_id as string | null,
@@ -3854,7 +3854,7 @@ function parseContextInvalidation(
     !Number.isSafeInteger(value.pending) ||
     (value.pending as number) < 0
   ) {
-    throw new Error("Kai returned unsupported context-invalidation state.");
+    throw new Error("Spear returned unsupported context-invalidation state.");
   }
   return {
     applied: value.applied as number,
@@ -3876,7 +3876,7 @@ function parsePreferenceDocument(payload: unknown): WorkshopPreferenceDocument {
     !Number.isSafeInteger(payload.document.max_bytes) ||
     typeof payload.document.editable !== "boolean"
   ) {
-    throw new Error("Kai returned unsupported preference state.");
+    throw new Error("Spear returned unsupported preference state.");
   }
   const contextInvalidation = parseContextInvalidation(payload);
   return {
@@ -3902,7 +3902,7 @@ function parsePrincipalPolicyDocument(payload: unknown): WorkshopPrincipalPolicy
     !Number.isSafeInteger(payload.document.max_bytes) ||
     typeof payload.document.editable !== "boolean"
   ) {
-    throw new Error("Kai returned unsupported principal-policy state.");
+    throw new Error("Spear returned unsupported principal-policy state.");
   }
   const contextInvalidation = parseContextInvalidation(payload);
   return {
@@ -3922,7 +3922,7 @@ function parsePreferenceHistory(payload: unknown): WorkshopPreferenceHistory {
     !Number.isSafeInteger(payload.limit) ||
     !Array.isArray(payload.revisions)
   ) {
-    throw new Error("Kai returned unsupported preference history.");
+    throw new Error("Spear returned unsupported preference history.");
   }
   const revisions = payload.revisions.map((item) => {
     if (
@@ -3931,7 +3931,7 @@ function parsePreferenceHistory(payload: unknown): WorkshopPreferenceHistory {
       typeof item.updated_at !== "string" ||
       !Number.isSafeInteger(item.size_bytes)
     ) {
-      throw new Error("Kai returned unsupported preference history.");
+      throw new Error("Spear returned unsupported preference history.");
     }
     return {
       revision: item.revision,
@@ -4031,7 +4031,7 @@ export async function loadMemoryStats(token: string): Promise<WorkshopMemoryStat
     throw new Error(safeErrorMessage(payload, "Could not load memory statistics."));
   }
   if (!isRecord(payload) || payload.version !== 1 || !isRecord(payload.stats)) {
-    throw new Error("Kai returned unsupported memory statistics.");
+    throw new Error("Spear returned unsupported memory statistics.");
   }
   const stats = payload.stats;
   const byScope = parseCountMap(stats.by_scope);
@@ -4054,7 +4054,7 @@ export async function loadMemoryStats(token: string): Promise<WorkshopMemoryStat
     !byScope || !bySource || !byType || !allowedProjects ||
     allowedProjects.some((project) => project === null)
   ) {
-    throw new Error("Kai returned unsupported memory statistics.");
+    throw new Error("Spear returned unsupported memory statistics.");
   }
   return {
     allowedProjects: allowedProjects as WorkshopMemoryStats["allowedProjects"],
@@ -4288,11 +4288,11 @@ export async function loadMemoryReconciliation(
   const payload = await responsePayload(response);
   if (!response.ok) throw new Error(safeErrorMessage(payload, "Could not load memory reconciliation."));
   if (!isRecord(payload) || payload.version !== 1 || !("audit" in payload)) {
-    throw new Error("Kai returned an unsupported memory reconciliation summary.");
+    throw new Error("Spear returned an unsupported memory reconciliation summary.");
   }
   if (payload.audit === null) return null;
   const parsed = parseReconciliationSummary(payload.audit);
-  if (!parsed) throw new Error("Kai returned an unsupported memory reconciliation summary.");
+  if (!parsed) throw new Error("Spear returned an unsupported memory reconciliation summary.");
   return parsed;
 }
 
@@ -4301,11 +4301,11 @@ export async function loadMemoryTriage(token: string): Promise<WorkshopMemoryTri
   const payload = await responsePayload(response);
   if (!response.ok) throw new Error(safeErrorMessage(payload, "Could not load memory triage."));
   if (!isRecord(payload) || payload.version !== 1 || !("triage" in payload)) {
-    throw new Error("Kai returned an unsupported memory triage summary.");
+    throw new Error("Spear returned an unsupported memory triage summary.");
   }
   if (payload.triage === null) return null;
   const parsed = parseMemoryTriageSummary(payload.triage);
-  if (!parsed) throw new Error("Kai returned an unsupported memory triage summary.");
+  if (!parsed) throw new Error("Spear returned an unsupported memory triage summary.");
   return parsed;
 }
 
@@ -4336,10 +4336,10 @@ export async function loadMemoryTriageGroups(
   if (
     !isRecord(payload) || payload.version !== 1 || !triage || !Array.isArray(payload.groups) ||
     (payload.next_offset !== null && !Number.isSafeInteger(payload.next_offset))
-  ) throw new Error("Kai returned an unsupported memory triage page.");
+  ) throw new Error("Spear returned an unsupported memory triage page.");
   const groups = payload.groups.map(parseMemoryTriageGroup);
   if (groups.some((group) => group === null)) {
-    throw new Error("Kai returned an unsupported memory triage group.");
+    throw new Error("Spear returned an unsupported memory triage group.");
   }
   return {
     triage,
@@ -4372,7 +4372,7 @@ export async function previewSafeMemoryTriage(
     !payload.group_ids.every((value) => typeof value === "string") ||
     !Number.isSafeInteger(payload.group_count) || !Number.isSafeInteger(payload.memory_count) ||
     !Number.isSafeInteger(payload.review_version) || !counts
-  ) throw new Error("Kai returned an unsupported safe-memory preview.");
+  ) throw new Error("Spear returned an unsupported safe-memory preview.");
   return {
     groupCount: payload.group_count as number,
     groupIds: payload.group_ids as string[],
@@ -4474,7 +4474,7 @@ export async function loadMemoryConsolidations(token: string, planId: string): P
     ? payload.consolidations.map(parseConsolidation)
     : null;
   if (!items || items.some((item) => item === null)) {
-    throw new Error("Kai returned unsupported consolidations.");
+    throw new Error("Spear returned unsupported consolidations.");
   }
   return items as WorkshopMemoryConsolidation[];
 }
@@ -4520,7 +4520,7 @@ export async function stageMemoryConsolidation(
   const payload = await responsePayload(response);
   if (!response.ok) throw new Error(safeErrorMessage(payload, "Could not save the consolidation."));
   const consolidation = isRecord(payload) && payload.version === 1 ? parseConsolidation(payload.consolidation) : null;
-  if (!consolidation) throw new Error("Kai returned an unsupported consolidation.");
+  if (!consolidation) throw new Error("Spear returned an unsupported consolidation.");
   return consolidation;
 }
 
@@ -4561,7 +4561,7 @@ export async function recommendMemoryTriage(
     || typeof payload.remaining !== "number"
     || !Number.isFinite(payload.remaining)
   ) {
-    throw new Error("Kai returned an unsupported memory triage analysis result.");
+    throw new Error("Spear returned an unsupported memory triage analysis result.");
   }
   return { recommended: payload.recommended, remaining: payload.remaining };
 }
@@ -4587,7 +4587,7 @@ export async function applyMemoryTriage(
   const payload = await responsePayload(response);
   if (!response.ok) throw new Error(safeErrorMessage(payload, "Could not apply grouped memory triage."));
   if (!isRecord(payload) || payload.version !== 1 || !isRecord(payload.summary)) {
-    throw new Error("Kai returned an unsupported memory triage receipt.");
+    throw new Error("Spear returned an unsupported memory triage receipt.");
   }
   return parseCountMap(payload.summary) ?? {};
 }
@@ -4623,10 +4623,10 @@ export async function loadMemoryReconciliationCandidates(
   if (
     !isRecord(payload) || payload.version !== 1 || !audit || !Array.isArray(payload.candidates) ||
     (payload.next_offset !== null && !Number.isSafeInteger(payload.next_offset))
-  ) throw new Error("Kai returned an unsupported reconciliation page.");
+  ) throw new Error("Spear returned an unsupported reconciliation page.");
   const candidates = payload.candidates.map(parseReconciliationCandidate);
   if (candidates.some((candidate) => candidate === null)) {
-    throw new Error("Kai returned an unsupported reconciliation candidate.");
+    throw new Error("Spear returned an unsupported reconciliation candidate.");
   }
   return {
     audit,
@@ -4667,7 +4667,7 @@ export async function saveMemoryReconciliationDecision(
   if (
     !isRecord(payload) || payload.version !== 1 ||
     !Number.isSafeInteger(payload.review_version) || !Number.isSafeInteger(payload.state_version)
-  ) throw new Error("Kai returned an unsupported reconciliation decision.");
+  ) throw new Error("Spear returned an unsupported reconciliation decision.");
   return { reviewVersion: payload.review_version as number, stateVersion: payload.state_version as number };
 }
 
@@ -4702,7 +4702,7 @@ export async function bulkMemoryReconciliationDecision(
   if (
     !isRecord(payload) || payload.version !== 1 ||
     !Number.isSafeInteger(payload.changed) || !Number.isSafeInteger(payload.review_version)
-  ) throw new Error("Kai returned an unsupported bulk reconciliation decision.");
+  ) throw new Error("Spear returned an unsupported bulk reconciliation decision.");
   return { changed: payload.changed as number, reviewVersion: payload.review_version as number };
 }
 
@@ -4727,7 +4727,7 @@ export async function applyMemoryReconciliation(
   const payload = await responsePayload(response);
   if (!response.ok) throw new Error(safeErrorMessage(payload, "Could not apply memory reconciliation."));
   if (!isRecord(payload) || payload.version !== 1 || !isRecord(payload.receipt)) {
-    throw new Error("Kai returned an unsupported reconciliation receipt.");
+    throw new Error("Spear returned an unsupported reconciliation receipt.");
   }
 }
 
@@ -4775,7 +4775,7 @@ async function memoryMutationRequest(
     throw new Error(safeErrorMessage(payload, "Could not update memories."));
   }
   const parsed = parseMemoryMutation(payload);
-  if (!parsed) throw new Error("Kai returned an unsupported memory mutation result.");
+  if (!parsed) throw new Error("Spear returned an unsupported memory mutation result.");
   return parsed;
 }
 
@@ -4873,11 +4873,11 @@ export async function loadMemoryRecords(
     !Array.isArray(payload.records) ||
     (payload.next_cursor !== null && typeof payload.next_cursor !== "string")
   ) {
-    throw new Error("Kai returned an unsupported memory page.");
+    throw new Error("Spear returned an unsupported memory page.");
   }
   const records = payload.records.map(parseMemoryRecord);
   if (records.some((record) => record === null)) {
-    throw new Error("Kai returned an unsupported memory record.");
+    throw new Error("Spear returned an unsupported memory record.");
   }
   return {
     nextCursor: payload.next_cursor,
@@ -4905,7 +4905,7 @@ export async function searchMemories(
     (payload.active_project_id !== null && typeof payload.active_project_id !== "string") ||
     typeof payload.reason !== "string" || !Array.isArray(payload.hits)
   ) {
-    throw new Error("Kai returned unsupported memory search results.");
+    throw new Error("Spear returned unsupported memory search results.");
   }
   const hits = payload.hits.map((value) => {
     if (
@@ -4924,7 +4924,7 @@ export async function searchMemories(
     } : null;
   });
   if (hits.some((hit) => hit === null)) {
-    throw new Error("Kai returned unsupported memory search results.");
+    throw new Error("Spear returned unsupported memory search results.");
   }
   return {
     activeProjectId: payload.active_project_id,
@@ -5034,7 +5034,7 @@ export async function loadMemoryDetail(
   const record = isRecord(payload) && payload.version === 1
     ? parseMemoryDetail(payload.record)
     : null;
-  if (!record) throw new Error("Kai returned an unsupported memory detail.");
+  if (!record) throw new Error("Spear returned an unsupported memory detail.");
   return record;
 }
 
@@ -5109,7 +5109,7 @@ async function loadReviewList<T>(
     !items || items.some((item) => item === null) || !isRecord(payload) ||
     !Number.isSafeInteger(payload.total)
   ) {
-    throw new Error("Kai returned an unsupported memory review list.");
+    throw new Error("Spear returned an unsupported memory review list.");
   }
   return { items: items as T[], total: payload.total as number };
 }
@@ -5141,7 +5141,7 @@ export async function loadMemoryConflict(
   const lifecycle = isRecord(payload) && payload.version === 1
     ? parseMemoryLifecycle(payload.lifecycle)
     : null;
-  if (!lifecycle) throw new Error("Kai returned an unsupported memory conflict.");
+  if (!lifecycle) throw new Error("Spear returned an unsupported memory conflict.");
   return lifecycle;
 }
 
@@ -5172,7 +5172,7 @@ async function memoryLifecycleMutation(
     typeof payload.active_revision_id !== "string" || typeof payload.replayed !== "boolean" ||
     (payload.memory_id !== null && typeof payload.memory_id !== "string")
   ) {
-    throw new Error("Kai returned an unsupported memory review result.");
+    throw new Error("Spear returned an unsupported memory review result.");
   }
   return {
     activeRevisionId: payload.active_revision_id,
@@ -5245,7 +5245,7 @@ export async function loadMemoryProjections(token: string): Promise<WorkshopMemo
     !failed || failed.some((item) => item === null) || !isRecord(payload) ||
     !Number.isSafeInteger(payload.failed_total) || !Number.isSafeInteger(payload.blocked)
   ) {
-    throw new Error("Kai returned an unsupported search sync status.");
+    throw new Error("Spear returned an unsupported search sync status.");
   }
   return {
     blocked: payload.blocked as number,
@@ -5264,7 +5264,7 @@ export async function loadMemoryProjectionAudit(token: string): Promise<Workshop
     !isRecord(payload) || payload.version !== 1 || !isIdList(payload.orphan) ||
     !isIdList(payload.unknown) || !Number.isSafeInteger(payload.duplicate) || !isIdList(payload.missing)
   ) {
-    throw new Error("Kai returned an unsupported search index check.");
+    throw new Error("Spear returned an unsupported search index check.");
   }
   return {
     duplicate: payload.duplicate as number,
@@ -5295,7 +5295,7 @@ export async function retryMemoryProjections(
     !isRecord(payload) || payload.version !== 1 || !Number.isSafeInteger(payload.retried) ||
     !Number.isSafeInteger(payload.succeeded) || !Number.isSafeInteger(payload.failed)
   ) {
-    throw new Error("Kai returned an unsupported search sync result.");
+    throw new Error("Spear returned an unsupported search sync result.");
   }
   return {
     failed: payload.failed as number,
@@ -5353,10 +5353,10 @@ export async function createMemoryFact(
     }),
   });
   if (!isRecord(payload) || payload.version !== 1 || typeof payload.created !== "boolean") {
-    throw new Error("Kai returned an unsupported memory creation result.");
+    throw new Error("Spear returned an unsupported memory creation result.");
   }
   const record = parseMemoryDetail(payload.record);
-  if (!record) throw new Error("Kai returned an unsupported memory creation result.");
+  if (!record) throw new Error("Spear returned an unsupported memory creation result.");
   return { created: payload.created, record };
 }
 
@@ -5409,10 +5409,10 @@ export async function editMemory(
     !payload.changed_fields.every((field) => typeof field === "string") ||
     typeof payload.idempotent_replay !== "boolean"
   ) {
-    throw new Error("Kai returned an unsupported memory edit result.");
+    throw new Error("Spear returned an unsupported memory edit result.");
   }
   const record = parseMemoryDetail(payload.record);
-  if (!record) throw new Error("Kai returned an unsupported memory edit result.");
+  if (!record) throw new Error("Spear returned an unsupported memory edit result.");
   return {
     changedFields: payload.changed_fields as string[],
     idempotentReplay: payload.idempotent_replay,
@@ -5461,7 +5461,7 @@ export async function loadMemorySource(
     throw new Error(safeErrorMessage(payload, "Could not load memory source context."));
   }
   if (!isRecord(payload) || payload.version !== 1 || !isRecord(payload.source_context)) {
-    throw new Error("Kai returned unsupported memory source context.");
+    throw new Error("Spear returned unsupported memory source context.");
   }
   const context = payload.source_context;
   const source = context.source === null ? null : parseMemorySourceMessage(context.source);
@@ -5474,7 +5474,7 @@ export async function loadMemorySource(
     (context.source !== null && source === null) ||
     (context.result !== null && result === null)
   ) {
-    throw new Error("Kai returned unsupported memory source context.");
+    throw new Error("Spear returned unsupported memory source context.");
   }
   return {
     reason: context.reason,
@@ -5515,7 +5515,7 @@ function parseRuntimeLaneRunStatus(value: unknown): WorkshopRuntimeLaneRunStatus
     !(typeof value.terminal_at === "string" || value.terminal_at === null) ||
     !(typeof value.terminal_code === "string" || value.terminal_code === null)
   ) {
-    throw new Error("Kai returned an unsupported runtime run status.");
+    throw new Error("Spear returned an unsupported runtime run status.");
   }
   return {
     acceptedAt: value.accepted_at,
@@ -5581,7 +5581,7 @@ export async function loadRuntimeLaneStatus(
     (typeof payload.fresh_session_revision === "string" && !/^[0-9a-f]{64}$/.test(payload.fresh_session_revision)) ||
     !(payload.operator_diagnostics === null || isRecord(payload.operator_diagnostics))
   ) {
-    throw new Error("Kai returned an unsupported runtime lane status.");
+    throw new Error("Spear returned an unsupported runtime lane status.");
   }
   const workspaces = payload.workspaces.map((rawWorkspace) => {
     if (
@@ -5591,7 +5591,7 @@ export async function loadRuntimeLaneStatus(
       typeof rawWorkspace.current !== "boolean" ||
       typeof rawWorkspace.home !== "boolean"
     ) {
-      throw new Error("Kai returned unsupported effective workspace choices.");
+      throw new Error("Spear returned unsupported effective workspace choices.");
     }
     return {
       current: rawWorkspace.current,
@@ -5610,7 +5610,7 @@ export async function loadRuntimeLaneStatus(
       (typeof payload.workspace !== "string" ||
         typeof payload.workspace_revision !== "string"))
   ) {
-    throw new Error("Kai returned an inconsistent effective workspace.");
+    throw new Error("Spear returned an inconsistent effective workspace.");
   }
   const diagnostics = payload.operator_diagnostics;
   if (
@@ -5625,7 +5625,7 @@ export async function loadRuntimeLaneStatus(
       !(Number.isSafeInteger(diagnostics.context_through_event_position) ||
         diagnostics.context_through_event_position === null))
   ) {
-    throw new Error("Kai returned unsupported runtime diagnostics.");
+    throw new Error("Spear returned unsupported runtime diagnostics.");
   }
   return {
     activeRun: parseRuntimeLaneRunStatus(payload.active_run),
@@ -5699,7 +5699,7 @@ export async function startFreshProviderSession(
     typeof payload.replayed !== "boolean" ||
     !Array.isArray(payload.preserved)
   ) {
-    throw new Error("Kai returned an unsupported fresh provider session result.");
+    throw new Error("Spear returned an unsupported fresh provider session result.");
   }
   return {
     agentId: payload.agent_id,
@@ -5940,7 +5940,7 @@ function parseReviewJob(value: unknown): WorkshopReviewJob {
       )
     ))
   ) {
-    throw new Error("Kai returned an unsupported review job.");
+    throw new Error("Spear returned an unsupported review job.");
   }
   const artifact = value.artifact as Record<string, unknown> | null;
   return {
@@ -5977,7 +5977,7 @@ export async function loadReviewJobs(session: WorkshopSession): Promise<Workshop
     (payload.submission.active_workspace_repository !== null && typeof payload.submission.active_workspace_repository !== "string") ||
     (payload.submission.inferred_repository !== null && typeof payload.submission.inferred_repository !== "string")
   ) {
-    throw new Error("Kai returned unsupported pull-request review options.");
+    throw new Error("Spear returned unsupported pull-request review options.");
   }
   return {
     jobs: payload.jobs.map(parseReviewJob),
@@ -6734,7 +6734,7 @@ export async function createWorkspace(
     typeof payload.creation.memory_project_registered !== "boolean" ||
     typeof payload.creation.memory_project_note !== "string"
   ) {
-    throw new Error("Kai returned an unsupported workspace creation result.");
+    throw new Error("Spear returned an unsupported workspace creation result.");
   }
   return {
     directoryCreated: payload.creation.directory_created,
@@ -6778,7 +6778,7 @@ export async function deleteWorkspace(
     (payload.deletion.memory_project_unregistered !== null &&
       typeof payload.deletion.memory_project_unregistered !== "string")
   ) {
-    throw new Error("Kai returned an unsupported workspace deletion result.");
+    throw new Error("Spear returned an unsupported workspace deletion result.");
   }
   return {
     directoryDeleted: payload.deletion.directory_deleted,
@@ -6879,7 +6879,7 @@ export async function submitCommand(
   );
   const payload = await responsePayload(response);
   if (!response.ok) {
-    throw new Error(safeErrorMessage(payload, "Kai could not run this command."));
+    throw new Error(safeErrorMessage(payload, "Spear could not run this command."));
   }
   if (
     isRecord(payload) &&
@@ -6890,7 +6890,7 @@ export async function submitCommand(
   ) {
     const runs = payload.runs.map((item) => parseRun(item, session.channelId));
     if (runs.some((run) => run === null)) {
-      throw new Error("Kai returned an unsupported command response.");
+      throw new Error("Spear returned an unsupported command response.");
     }
     return {
       acceptance: payload.acceptance,
@@ -6906,11 +6906,11 @@ export async function submitCommand(
     typeof payload.run_id !== "string" ||
     !isRecord(payload.run)
   ) {
-    throw new Error("Kai returned an unsupported command response.");
+    throw new Error("Spear returned an unsupported command response.");
   }
   const run = parseRun(payload.run, session.channelId);
   if (!run || run.runId !== payload.run_id) {
-    throw new Error("Kai returned an unsupported command response.");
+    throw new Error("Spear returned an unsupported command response.");
   }
   return {
     acceptance: payload.acceptance,
@@ -6951,7 +6951,7 @@ export async function loadRun(
     throw new Error(safeErrorMessage(payload, "Could not inspect this run."));
   }
   if (!isRecord(payload) || payload.version !== 1 || !run || run.runId !== runId) {
-    throw new Error("Kai returned an unsupported run response.");
+    throw new Error("Spear returned an unsupported run response.");
   }
   return {
     ...run,
@@ -7013,13 +7013,13 @@ export async function loadRunTrace(
     !Array.isArray(payload.collaboration_activity) ||
     typeof payload.has_more !== "boolean"
   ) {
-    throw new Error("Kai returned an unsupported trace response.");
+    throw new Error("Spear returned an unsupported trace response.");
   }
   const entries: WorkshopRunTraceEntry[] = [];
   for (const value of payload.entries) {
     const entry = parseTraceEntry(value);
     if (!entry) {
-      throw new Error("Kai returned an unsupported trace response.");
+      throw new Error("Spear returned an unsupported trace response.");
     }
     entries.push(entry);
   }
@@ -7037,7 +7037,7 @@ export async function loadRunTrace(
       (value.detail !== null && typeof value.detail !== "string") ||
       typeof value.occurred_at !== "string"
     ) {
-      throw new Error("Kai returned an unsupported trace response.");
+      throw new Error("Spear returned an unsupported trace response.");
     }
     collaborationActivity.push({
       detail: value.detail,
@@ -7175,7 +7175,7 @@ export async function loadRunContextManifests(
     payload.run_id !== runId ||
     !Array.isArray(payload.manifests)
   ) {
-    throw new Error("Kai returned an unsupported context stack.");
+    throw new Error("Spear returned an unsupported context stack.");
   }
   const manifests = payload.manifests.map((manifest) => {
     if (
@@ -7215,7 +7215,7 @@ export async function loadRunContextManifests(
     };
   });
   if (manifests.some((manifest) => manifest === null)) {
-    throw new Error("Kai returned an unsupported context stack.");
+    throw new Error("Spear returned an unsupported context stack.");
   }
   return {
     channelId: session.channelId,
@@ -7239,7 +7239,7 @@ export async function cancelRun(
     throw new Error(safeErrorMessage(payload, "Could not stop this run."));
   }
   if (!isRecord(payload) || payload.version !== 1 || !run || run.runId !== runId) {
-    throw new Error("Kai returned an unsupported cancellation response.");
+    throw new Error("Spear returned an unsupported cancellation response.");
   }
   return run;
 }
@@ -7359,12 +7359,12 @@ function parseHumanNotificationPage(payload: unknown): WorkshopHumanNotification
     (payload.through_position as number) < 0 ||
     (payload.next_cursor !== null && typeof payload.next_cursor !== "string")
   ) {
-    throw new Error("Kai returned an unsupported Mentions inbox.");
+    throw new Error("Spear returned an unsupported Mentions inbox.");
   }
   const counts = parseHumanNotificationCounts(payload.counts);
   const notifications = payload.notifications.map(parseHumanNotification);
   if (!counts || notifications.some((notification) => notification === null)) {
-    throw new Error("Kai returned an unsupported Mentions inbox.");
+    throw new Error("Spear returned an unsupported Mentions inbox.");
   }
   return {
     counts,
@@ -7420,7 +7420,7 @@ export async function loadHumanNotificationCounts(
   }
   const counts = parseHumanNotificationCounts(payload);
   if (!counts) {
-    throw new Error("Kai returned unsupported mention counts.");
+    throw new Error("Spear returned unsupported mention counts.");
   }
   return counts;
 }
@@ -7520,11 +7520,11 @@ export async function markHumanNotificationsRead(
   }
   return payload.notifications.map((raw) => {
     if (!isRecord(raw)) {
-      throw new Error("Kai returned an unsupported mention mutation.");
+      throw new Error("Spear returned an unsupported mention mutation.");
     }
     const notification = parseHumanNotification(raw.notification);
     if (!notification || typeof raw.changed !== "boolean" || typeof raw.replayed !== "boolean") {
-      throw new Error("Kai returned an unsupported mention mutation.");
+      throw new Error("Spear returned an unsupported mention mutation.");
     }
     return { changed: raw.changed, notification, replayed: raw.replayed };
   });
@@ -7850,7 +7850,7 @@ export async function loadChannelUnread(
   }
   const channels = payload.channels.map(parseChannelUnreadState);
   if (channels.some((state) => state === null)) {
-    throw new Error("Kai returned unsupported unread state.");
+    throw new Error("Spear returned unsupported unread state.");
   }
   return {
     channels: channels as WorkshopChannelUnreadState[],
@@ -7917,7 +7917,7 @@ export async function streamChannelUnread(
     ? ""
     : `?after_position=${encodeURIComponent(lastEventId)}`;
   const headers = new Headers();
-  headers.set("X-Kai-Stream-ID", `${eventStreamId()}:unread`);
+  headers.set("X-Spear-Stream-ID", `${eventStreamId()}:unread`);
   const response = await authorizedFetch(
     { channelId: "", token },
     `/v1/client/unread/events${query}`,
@@ -7989,13 +7989,13 @@ function parseTimelinePage(payload: unknown, channelId: string): TimelineSnapsho
     !Array.isArray(payload.messages) ||
     !Number.isSafeInteger(payload.through_position)
   ) {
-    throw new Error("Kai returned an unsupported timeline response.");
+    throw new Error("Spear returned an unsupported timeline response.");
   }
   const messages: TimelineMessage[] = [];
   for (const rawMessage of payload.messages) {
     const message = parseMessage(rawMessage, channelId);
     if (!message) {
-      throw new Error("Kai returned an unsupported timeline message.");
+      throw new Error("Spear returned an unsupported timeline message.");
     }
     messages.push(message);
   }
@@ -8096,7 +8096,7 @@ export async function loadThreadTimeline(
   const root = parseMessage(payload.root, session.channelId);
   const messages = payload.messages.map((raw) => parseMessage(raw, session.channelId));
   if (!root || messages.some((message) => message === null)) {
-    throw new Error("Kai returned an unsupported thread response.");
+    throw new Error("Spear returned an unsupported thread response.");
   }
   return {
     root,
@@ -8165,7 +8165,7 @@ export async function streamAgentChanges(
   if (lastEventId !== null) {
     headers.set("Last-Event-ID", lastEventId);
   }
-  headers.set("X-Kai-Stream-ID", `${eventStreamId()}:agents`);
+  headers.set("X-Spear-Stream-ID", `${eventStreamId()}:agents`);
   const response = await authorizedFetch(
     { channelId: "", token },
     "/v1/client/agents/events",
@@ -8256,7 +8256,7 @@ export async function streamHumanNotifications(
   if (lastEventId !== null) {
     headers.set("Last-Event-ID", lastEventId);
   }
-  headers.set("X-Kai-Stream-ID", `${eventStreamId()}:mentions`);
+  headers.set("X-Spear-Stream-ID", `${eventStreamId()}:mentions`);
   const response = await authorizedFetch(
     { channelId: "", token },
     "/v1/client/notifications/events",
@@ -8364,7 +8364,7 @@ export async function loadScheduledJobs(session: WorkshopSession): Promise<Works
     : [];
   if (!response.ok) throw new Error(safeErrorMessage(payload, "Could not load scheduled jobs."));
   if (!isRecord(payload) || payload.version !== 1 || !Array.isArray(payload.jobs) || jobs.some((job) => job === null)) {
-    throw new Error("Kai returned an unsupported scheduled-job list.");
+    throw new Error("Spear returned an unsupported scheduled-job list.");
   }
   return jobs as WorkshopScheduledJob[];
 }
@@ -8396,7 +8396,7 @@ export async function cancelScheduledJob(
     typeof result.changed !== "boolean" ||
     typeof result.replayed !== "boolean" ||
     !Number.isSafeInteger(result.event_position)
-  ) throw new Error("Kai returned an unsupported scheduled-job cancellation.");
+  ) throw new Error("Spear returned an unsupported scheduled-job cancellation.");
   return {
     cancelled: true,
     changed: result.changed,
@@ -8419,7 +8419,7 @@ export async function streamPrincipalEvents(
   if (lastEventId !== null) {
     headers.set("Last-Event-ID", lastEventId);
   }
-  headers.set("X-Kai-Stream-ID", `${eventStreamId()}:principal`);
+  headers.set("X-Spear-Stream-ID", `${eventStreamId()}:principal`);
   const response = await authorizedFetch(
     { channelId: "", token },
     "/v1/client/events",
@@ -8610,7 +8610,7 @@ export async function streamTimeline(
   signal: AbortSignal,
 ): Promise<void> {
   const headers = new Headers({ "Last-Event-ID": lastEventId });
-  headers.set("X-Kai-Stream-ID", eventStreamId());
+  headers.set("X-Spear-Stream-ID", eventStreamId());
   const response = await authorizedFetch(
     session,
     `/v1/channels/${encodeURIComponent(session.channelId)}/events`,

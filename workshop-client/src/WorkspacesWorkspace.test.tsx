@@ -57,9 +57,9 @@ const runtime: WorkshopSettingsWorkspace = {
   revision: "sws_current",
   runtimeProfileId: "rtp_00000000000000000000000000000001",
   timeoutSeconds: { defaultValue: 1800, source: "runtime policy", value: 1800 },
-  workspace: "/srv/kai",
+  workspace: "/srv/spear",
   workspaces: [
-    { current: true, home: false, name: "Kai", path: "/srv/kai" },
+    { current: true, home: false, name: "Spear", path: "/srv/spear" },
     { current: false, home: true, name: "Home", path: "/srv/home" },
     {
       current: false,
@@ -73,7 +73,7 @@ const runtime: WorkshopSettingsWorkspace = {
 
 const grants: WorkshopWorkspaceGrants = {
   grants: [
-    { available: true, current: true, name: "Kai", path: "/srv/kai", provenance: "profile", removable: false },
+    { available: true, current: true, name: "Spear", path: "/srv/spear", provenance: "profile", removable: false },
     { available: true, current: false, name: "Home", path: "/srv/home", provenance: "profile", removable: false },
     {
       available: true,
@@ -91,20 +91,20 @@ const grants: WorkshopWorkspaceGrants = {
 };
 
 const projects: WorkshopMemoryProjectRegistry = {
-  activeProjectId: "kai",
-  currentWorkspace: "/srv/kai",
+  activeProjectId: "spear",
+  currentWorkspace: "/srv/spear",
   mutation: null,
   principalId: runtime.principalId,
   projects: [
     {
       available: true,
       current: true,
-      displayName: "Kai",
-      projectId: "kai",
+      displayName: "Spear",
+      projectId: "spear",
       provenance: "operator_pinned",
       removable: false,
       stateVersion: null,
-      workspaceRoots: ["/srv/kai"],
+      workspaceRoots: ["/srv/spear"],
     },
   ],
   revision: "mpr_current",
@@ -178,7 +178,7 @@ describe("Workspaces workspace", () => {
     expect(await screen.findByRole("heading", { name: "Workspaces", level: 1 })).toBeVisible();
     expect(document.querySelector(".breadcrumbs")).toBeNull();
     expect(screen.queryByText("Workspace", { selector: ".overline" })).not.toBeInTheDocument();
-    expect(screen.getAllByText("/srv/kai")[0].closest("button")).toBeVisible();
+    expect(screen.getAllByText("/srv/spear")[0].closest("button")).toBeVisible();
     await user.click(screen.getByRole("button", { name: /qualification-1520/ }));
     expect(screen.getByRole("heading", { name: "qualification-1520", level: 2 })).toBeVisible();
     expect(screen.getAllByText("Created by you")).toHaveLength(2);

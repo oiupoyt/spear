@@ -870,7 +870,7 @@ export function AgentWorkspace({
   return (
     <main className="agent-workspace" aria-label="Agents workspace">
       {/* One-line bar like the side panels: the title styled as the sidebar's
-          "Kai Workshop" label with the agent counts beside it, centered. */}
+          "Spear Workshop" label with the agent counts beside it, centered. */}
       <header className="agent-workspace-header">
         <div className="agent-workspace-title">
           <h1>Agents</h1>

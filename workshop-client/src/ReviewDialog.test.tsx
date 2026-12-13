@@ -19,10 +19,10 @@ describe("ReviewDialog", () => {
     vi.mocked(loadReviewJobs).mockResolvedValue({
       jobs: [],
       submission: {
-        activeWorkspace: "/Users/daniel/work/kai",
-        activeWorkspaceRepository: "dcellison/kai",
+        activeWorkspace: "/Users/daniel/work/spear",
+        activeWorkspaceRepository: "oiupoyt/spear",
         inferredRepository: null,
-        repositories: ["dcellison/kai", "dcellison/anvil"],
+        repositories: ["oiupoyt/spear", "dcellison/anvil"],
       },
     });
     vi.mocked(submitReviewJob).mockResolvedValue({
@@ -31,7 +31,7 @@ describe("ReviewDialog", () => {
       createdAt: "2026-09-20T12:00:00Z",
       lastErrorCode: null,
       pullRequestNumber: 42,
-      repository: "dcellison/kai",
+      repository: "oiupoyt/spear",
       replayed: false,
       reviewJobId: "rvj_" + "2".repeat(32),
       status: "pending",
@@ -53,15 +53,15 @@ describe("ReviewDialog", () => {
       />,
     );
 
-    expect(await screen.findByText("/Users/daniel/work/kai")).toBeVisible();
+    expect(await screen.findByText("/Users/daniel/work/spear")).toBeVisible();
     await user.type(screen.getByLabelText("Pull request"), "42");
     expect(screen.getByRole("button", { name: "Start review" })).toBeDisabled();
-    await user.selectOptions(screen.getByLabelText("Authorized repository"), "dcellison/kai");
+    await user.selectOptions(screen.getByLabelText("Authorized repository"), "oiupoyt/spear");
     await user.click(screen.getByRole("button", { name: "Start review" }));
 
     await waitFor(() => expect(submitReviewJob).toHaveBeenCalledWith(
       session,
-      "dcellison/kai",
+      "oiupoyt/spear",
       42,
       expect.stringMatching(/^workshop-review:/),
     ));
@@ -80,7 +80,7 @@ describe("ReviewDialog", () => {
         session={session}
       />,
     );
-    await screen.findByText("/Users/daniel/work/kai");
+    await screen.findByText("/Users/daniel/work/spear");
     await user.type(screen.getByLabelText("Pull request"), "https://github.com/unknown/repo/pull/9");
     expect(screen.getByText("That repository is not authorized for review.")).toBeVisible();
     expect(screen.getByRole("button", { name: "Start review" })).toBeDisabled();

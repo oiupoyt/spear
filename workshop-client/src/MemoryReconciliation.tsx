@@ -124,7 +124,7 @@ function groupReference(groupId: string): string {
 }
 
 // A legacy episode saved without the fields canonical episodes require.
-// Kai does not invent them, so it can only be rejected or deferred.
+// Spear does not invent them, so it can only be rejected or deferred.
 function isIncompleteEpisode(group: WorkshopMemoryTriageGroup | null): boolean {
   return group?.classification === "incomplete_episode";
 }
@@ -357,7 +357,7 @@ function ExceptionEditor({
           <p>
             This legacy episode was saved without{" "}
             {group.missingFields.map((field) => MISSING_FIELD_LABELS[field] ?? field).join(" or ") || "required details"},
-            so it can't be kept as a canonical episode. Kai won't guess them. Reject it, or defer.
+            so it can't be kept as a canonical episode. Spear won't guess them. Reject it, or defer.
           </p>
         ) : (
           <p>{group.rationale}</p>
@@ -606,7 +606,7 @@ export function MemoryReconciliation({
         previewGroups.map((group) => group.groupId),
       );
       if (previewGroups.length !== preview.groupCount) {
-        throw new Error("Kai returned an incomplete deterministic memory preview.");
+        throw new Error("Spear returned an incomplete deterministic memory preview.");
       }
       setSafePreview(preview);
       setSafePreviewGroups(previewGroups);

@@ -1248,7 +1248,7 @@ button.nav-heading {
 
 /* Every center pane header title (conversations, Activity views, Agents,
    Workspaces, Scheduled jobs, Settings, Memory), every dialog title, and
-   every detail panel title uses the .overline treatment that "Kai Workshop"
+   every detail panel title uses the .overline treatment that "Spear Workshop"
    gets in the sidebar (font, size, weight, spacing, accent colour) with no
    margin, so its flex row centers it. A long title truncates rather than
    wrapping or pushing the actions off the row. */
@@ -3263,7 +3263,7 @@ button.nav-heading {
 }
 
 /* Styled like .sidebar-title .overline: both right panel labels keep the
-   base .overline size so they match "Kai Workshop", and with no title
+   base .overline size so they match "Spear Workshop", and with no title
    below them they need no bottom margin, which lets the flex bar center
    them. A long channel name truncates instead of wrapping. */
 .thread-header .overline,

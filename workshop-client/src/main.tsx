@@ -10,7 +10,7 @@ restoreWorkshopThemeHint();
 
 const root = document.getElementById("root");
 if (!root) {
-  throw new Error("Kai Workshop root element is unavailable");
+  throw new Error("Spear Workshop root element is unavailable");
 }
 
 createRoot(root).render(

@@ -204,10 +204,10 @@ const navigation: WorkshopNavigation = {
               available: true,
               engaged: false,
               engagedUntil: null,
-              handle: "kai",
+              handle: "spear",
               lifecycleState: "active",
               memoryScope: "private",
-              name: "Kai",
+              name: "Spear",
               principalId: "prn_00000000000000000000000000000002",
               runtimeProfileId,
               sponsorDisplayName: "Daniel",
@@ -220,8 +220,8 @@ const navigation: WorkshopNavigation = {
           name: "Conversation",
           participants: [
             {
-              displayName: "Kai",
-              handle: "kai",
+              displayName: "Spear",
+              handle: "spear",
               kind: "agent",
               principalId: "prn_00000000000000000000000000000002",
             },
@@ -235,10 +235,10 @@ const navigation: WorkshopNavigation = {
               available: true,
               engaged: false,
               engagedUntil: null,
-              handle: "kai",
+              handle: "spear",
               lifecycleState: "active",
               memoryScope: "private",
-              name: "Kai",
+              name: "Spear",
               principalId: "prn_00000000000000000000000000000002",
               runtimeProfileId,
               sponsorDisplayName: "Daniel",
@@ -251,8 +251,8 @@ const navigation: WorkshopNavigation = {
           name: "GitHub notifications",
           participants: [
             {
-              displayName: "Kai",
-              handle: "kai",
+              displayName: "Spear",
+              handle: "spear",
               kind: "agent",
               principalId: "prn_00000000000000000000000000000002",
             },
@@ -276,7 +276,7 @@ const navigation: WorkshopNavigation = {
           role: "owner",
         },
       ],
-      name: "Kai Workshop",
+      name: "Spear Workshop",
       role: "admin",
       workshopId: "wsp_00000000000000000000000000000001",
     },
@@ -340,7 +340,7 @@ function navigationWithTwoAgentGroup(): WorkshopNavigation {
 
 const historyMessage: TimelineMessage = {
   artifacts: [],
-  authorDisplayName: "Kai",
+  authorDisplayName: "Spear",
   authorKind: "agent",
   authorPrincipalId: "prn_00000000000000000000000000000002",
   body: "Canonical history is ready.",
@@ -436,9 +436,9 @@ const agentDefinition: WorkshopAgentDefinition = {
   createdAt: "2026-08-29T10:00:00Z",
   createdByPrincipalId: "prn_00000000000000000000000000000001",
   definitionId,
-  description: "Kai's base agent definition.",
-  displayName: "Kai",
-  handle: "kai",
+  description: "Spear's base agent definition.",
+  displayName: "Spear",
+  handle: "spear",
   lifecycleState: "active",
   ownerDisplayName: "Daniel",
   ownerPrincipalId: "prn_00000000000000000000000000000001",
@@ -463,7 +463,7 @@ const agentEnablement: WorkshopAgentEnablement = {
   agentId: agentDefinition.agentId,
   definitionId,
   directChannelId: channelId,
-  displayName: "Kai",
+  displayName: "Spear",
   eligibleRuntimes: [
     {
       backendOptions: ["claude:anthropic"],
@@ -472,7 +472,7 @@ const agentEnablement: WorkshopAgentEnablement = {
     },
   ],
   enablementId: "aen_00000000000000000000000000000001",
-  handle: "kai",
+  handle: "spear",
   lifecycleState: "enabled",
   runtimeProfileId,
   stateVersion: 3,
@@ -549,8 +549,8 @@ const agentCreationOptions: WorkshopAgentCreationOptions = {
         {
           available: true,
           default: false,
-          name: "kai",
-          path: "/srv/workspaces/kai",
+          name: "spear",
+          path: "/srv/workspaces/spear",
         },
       ],
     },
@@ -668,27 +668,27 @@ const settingsWorkspace: WorkshopSettingsWorkspace = {
   revision: "sws_current",
   runtimeProfileId: "rtp_00000000000000000000000000000001",
   timeoutSeconds: { defaultValue: 120, source: "runtime policy", value: 120 },
-  workspace: "/Users/kai/Projects/kai",
+  workspace: "/Users/spear/Projects/spear",
   workspaces: [
     {
       current: true,
       home: false,
-      name: "kai",
-      path: "/Users/kai/Projects/kai",
+      name: "spear",
+      path: "/Users/spear/Projects/spear",
     },
     {
       current: false,
       home: true,
       name: "Home",
-      path: "/var/lib/kai/home/principal",
+      path: "/var/lib/spear/home/principal",
     },
   ],
 };
 const runtimeLaneStatus: WorkshopRuntimeLaneStatus = {
   activeRun: null,
-  agentHandle: "kai",
+  agentHandle: "spear",
   agentId: "agt_00000000000000000000000000000002",
-  agentName: "Kai",
+  agentName: "Spear",
   backend: settingsWorkspace.backend,
   canManageRuntime: true,
   channelId,
@@ -719,7 +719,7 @@ const runtimeLaneStatus: WorkshopRuntimeLaneStatus = {
     value: settingsWorkspace.timeoutSeconds.value,
   },
   workspaceMode: "owner",
-  workspaceLabel: "kai",
+  workspaceLabel: "spear",
   workspace: settingsWorkspace.workspace,
   workspaceRevision: settingsWorkspace.revision,
   workspaces: settingsWorkspace.workspaces,
@@ -869,10 +869,10 @@ describe("Workshop React client", () => {
     vi.mocked(loadReviewJobs).mockResolvedValue({
       jobs: [],
       submission: {
-        activeWorkspace: "/srv/kai",
-        activeWorkspaceRepository: "dcellison/kai",
-        inferredRepository: "dcellison/kai",
-        repositories: ["dcellison/kai"],
+        activeWorkspace: "/srv/spear",
+        activeWorkspaceRepository: "oiupoyt/spear",
+        inferredRepository: "oiupoyt/spear",
+        repositories: ["oiupoyt/spear"],
       },
     });
     vi.mocked(loadAppearancePreferences).mockResolvedValue({
@@ -1020,7 +1020,7 @@ describe("Workshop React client", () => {
         {
           available: true,
           current: true,
-          name: "kai",
+          name: "spear",
           path: settingsWorkspace.workspace,
           provenance: "legacy_migrated",
           removable: false,
@@ -1032,7 +1032,7 @@ describe("Workshop React client", () => {
       workspaceBase: "/Users/daniel/work",
     });
     vi.mocked(loadMemoryProjects).mockResolvedValue({
-      activeProjectId: "project-kai",
+      activeProjectId: "project-spear",
       currentWorkspace: settingsWorkspace.workspace,
       mutation: null,
       principalId: settingsWorkspace.principalId,
@@ -1040,8 +1040,8 @@ describe("Workshop React client", () => {
         {
           available: true,
           current: true,
-          displayName: "Kai",
-          projectId: "project-kai",
+          displayName: "Spear",
+          projectId: "project-spear",
           provenance: "operator_pinned",
           removable: false,
           stateVersion: null,
@@ -1136,7 +1136,7 @@ describe("Workshop React client", () => {
     });
     vi.mocked(switchWorkspace).mockResolvedValue({
       ...settingsWorkspace,
-      workspace: "/var/lib/kai/home/principal",
+      workspace: "/var/lib/spear/home/principal",
       workspaces: settingsWorkspace.workspaces.map((workspace) => ({
         ...workspace,
         current: workspace.home,
@@ -1244,7 +1244,7 @@ describe("Workshop React client", () => {
     const navigationPanel = screen.getByLabelText("Workshop navigation");
     expect(navigationPanel).toBeVisible();
     expect(navigationPanel.querySelector(".sidebar-title")).toHaveTextContent(
-      /^Kai Workshop$/,
+      /^Spear Workshop$/,
     );
     expect(
       navigationPanel.querySelector(".sidebar-title .overline"),
@@ -1259,13 +1259,13 @@ describe("Workshop React client", () => {
       "Workshop browser",
     );
     expect(loadNavigation).toHaveBeenCalledWith("redeemed-session-token");
-    expect(localStorage.getItem("kai.workshop.client-credential.v1")).toContain(
+    expect(localStorage.getItem("spear.workshop.client-credential.v1")).toContain(
       "redeemed-session-token",
     );
-    expect(sessionStorage.getItem("kai.workshop.active-channel.v1")).toContain(
+    expect(sessionStorage.getItem("spear.workshop.active-channel.v1")).toContain(
       channelId,
     );
-    expect(sessionStorage.getItem("kai.workshop.read-session.v1")).toBeNull();
+    expect(sessionStorage.getItem("spear.workshop.read-session.v1")).toBeNull();
 
     const liveMessage: TimelineMessage = {
       ...historyMessage,
@@ -1284,7 +1284,7 @@ describe("Workshop React client", () => {
   it("persists one context-section layout across conversation remounts", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     const firstRender = render(<App />);
@@ -1299,7 +1299,7 @@ describe("Workshop React client", () => {
     await user.click(authorityTitle);
     expect(authoritySection).not.toHaveAttribute("open");
     expect(
-      JSON.parse(localStorage.getItem("kai.workshop.context-sections.v1") ?? "null"),
+      JSON.parse(localStorage.getItem("spear.workshop.context-sections.v1") ?? "null"),
     ).toEqual({ Authority: false });
 
     // The collapsed choice survives a remount instead of falling back to
@@ -1316,7 +1316,7 @@ describe("Workshop React client", () => {
 
   it("opens a new tab from the browser-scoped credential", async () => {
     localStorage.setItem(
-      "kai.workshop.client-credential.v1",
+      "spear.workshop.client-credential.v1",
       JSON.stringify({ token: "browser-session" }),
     );
 
@@ -1328,7 +1328,7 @@ describe("Workshop React client", () => {
       { channelId, token: "browser-session" },
       expect.anything(),
     );
-    expect(sessionStorage.getItem("kai.workshop.active-channel.v1")).toContain(
+    expect(sessionStorage.getItem("spear.workshop.active-channel.v1")).toContain(
       channelId,
     );
     expect(redeemEnrollment).not.toHaveBeenCalled();
@@ -1336,36 +1336,36 @@ describe("Workshop React client", () => {
 
   it("migrates the legacy tab credential without re-enrollment", async () => {
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "legacy-session" }),
     );
 
     render(<App />);
 
     expect(await screen.findByText("Canonical history is ready.")).toBeVisible();
-    expect(localStorage.getItem("kai.workshop.client-credential.v1")).toContain(
+    expect(localStorage.getItem("spear.workshop.client-credential.v1")).toContain(
       "legacy-session",
     );
-    expect(sessionStorage.getItem("kai.workshop.active-channel.v1")).toContain(
+    expect(sessionStorage.getItem("spear.workshop.active-channel.v1")).toContain(
       channelId,
     );
-    expect(sessionStorage.getItem("kai.workshop.read-session.v1")).toBeNull();
+    expect(sessionStorage.getItem("spear.workshop.read-session.v1")).toBeNull();
     expect(redeemEnrollment).not.toHaveBeenCalled();
   });
 
   it("forgets the browser credential across open tabs", async () => {
     localStorage.setItem(
-      "kai.workshop.client-credential.v1",
+      "spear.workshop.client-credential.v1",
       JSON.stringify({ token: "browser-session" }),
     );
     render(<App />);
     expect(await screen.findByText("Canonical history is ready.")).toBeVisible();
 
-    localStorage.removeItem("kai.workshop.client-credential.v1");
+    localStorage.removeItem("spear.workshop.client-credential.v1");
     act(() =>
       window.dispatchEvent(
         new StorageEvent("storage", {
-          key: "kai.workshop.client-credential.v1",
+          key: "spear.workshop.client-credential.v1",
           newValue: null,
           oldValue: JSON.stringify({ token: "browser-session" }),
           storageArea: localStorage,
@@ -1377,13 +1377,13 @@ describe("Workshop React client", () => {
       "Workshop session was forgotten in another tab.",
     );
     expect(screen.getByLabelText("Enrollment token")).toBeVisible();
-    expect(sessionStorage.getItem("kai.workshop.active-channel.v1")).toBeNull();
+    expect(sessionStorage.getItem("spear.workshop.active-channel.v1")).toBeNull();
   });
 
   it("restores a credential-free Memory deep link and returns to conversations", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "session-secret" }),
     );
     window.history.replaceState(
@@ -1410,7 +1410,7 @@ describe("Workshop React client", () => {
     fireEvent.keyDown(memoryResize, { key: "ArrowLeft" });
     expect(memoryResize).toHaveAttribute("aria-valuenow", "384");
     expect(
-      JSON.parse(sessionStorage.getItem("kai.workshop.context-layout.v4") ?? "null"),
+      JSON.parse(sessionStorage.getItem("spear.workshop.context-layout.v4") ?? "null"),
     ).toEqual({ width: 384 });
 
     await user.click(memoryBack);
@@ -1429,7 +1429,7 @@ describe("Workshop React client", () => {
     const user = userEvent.setup();
     observeMessagesAsVisible();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "session-secret" }),
     );
     const sourceRoot: TimelineMessage = {
@@ -1555,7 +1555,7 @@ describe("Workshop React client", () => {
   it("marks an unread mention read when its source message enters the active timeline", async () => {
     observeMessagesAsVisible();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "session-secret" }),
     );
     const mention: WorkshopHumanNotification = {
@@ -1567,7 +1567,7 @@ describe("Workshop React client", () => {
       notificationId: "ntf_00000000000000000000000000000002",
       read: false,
       readAt: null,
-      sourceAuthorDisplayName: "Kai",
+      sourceAuthorDisplayName: "Spear",
       sourceAuthorPrincipalId: historyMessage.authorPrincipalId,
       sourceChannelId: channelId,
       sourceMessageId: historyMessage.messageId,
@@ -1619,7 +1619,7 @@ describe("Workshop React client", () => {
   it("lists followed threads and opens one at its unread reply", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "session-secret" }),
     );
     const root: TimelineMessage = {
@@ -1690,7 +1690,7 @@ describe("Workshop React client", () => {
   it("unfollows a thread from the Following workspace", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "session-secret" }),
     );
     vi.mocked(loadNavigation).mockResolvedValue(navigationWithGroup());
@@ -1720,7 +1720,7 @@ describe("Workshop React client", () => {
 
   it("orders conversation, activity, and agent navigation by usage priority", async () => {
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "session-secret" }),
     );
     vi.mocked(loadNavigation).mockResolvedValue(navigationWithGroup());
@@ -1759,7 +1759,7 @@ describe("Workshop React client", () => {
   it("collapses a navigation section from its heading and remembers it", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "session-secret" }),
     );
     vi.mocked(loadNavigation).mockResolvedValue(navigationWithGroup());
@@ -1799,7 +1799,7 @@ describe("Workshop React client", () => {
   it("opens durable pull-request reviews from Activity navigation", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "session-secret" }),
     );
     vi.mocked(loadNavigation).mockResolvedValue(navigationWithGroup());
@@ -1816,7 +1816,7 @@ describe("Workshop React client", () => {
 
   it("refreshes Following from principal thread events", async () => {
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "session-secret" }),
     );
     vi.mocked(loadNavigation).mockResolvedValue(navigationWithGroup());
@@ -1853,7 +1853,7 @@ describe("Workshop React client", () => {
   it("marks a live mention read when its source is already visible at the timeline edge", async () => {
     observeMessagesAtViewportEdge();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "session-secret" }),
     );
     const mention: WorkshopHumanNotification = {
@@ -1865,7 +1865,7 @@ describe("Workshop React client", () => {
       notificationId: "ntf_00000000000000000000000000000004",
       read: false,
       readAt: null,
-      sourceAuthorDisplayName: "Kai",
+      sourceAuthorDisplayName: "Spear",
       sourceAuthorPrincipalId: historyMessage.authorPrincipalId,
       sourceChannelId: channelId,
       sourceMessageId: historyMessage.messageId,
@@ -1927,7 +1927,7 @@ describe("Workshop React client", () => {
   it("keeps an unread mention when its source message cannot be displayed", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "session-secret" }),
     );
     const mention: WorkshopHumanNotification = {
@@ -1978,7 +1978,7 @@ describe("Workshop React client", () => {
   it("updates mention and channel badges from the live notification stream without duplicates", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "session-secret" }),
     );
     vi.mocked(loadNavigation).mockResolvedValue(navigationWithGroup());
@@ -2033,7 +2033,7 @@ describe("Workshop React client", () => {
   it("excludes live reply notifications from the Mentions surface", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "session-secret" }),
     );
     vi.mocked(loadNavigation).mockResolvedValue(navigationWithGroup());
@@ -2087,7 +2087,7 @@ describe("Workshop React client", () => {
   it("opens the personal Settings workspace from the profile menu", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
 
@@ -2095,7 +2095,7 @@ describe("Workshop React client", () => {
 
     const profile = await screen.findByRole("button", { name: "Daniel profile" });
     await user.click(profile);
-    const menu = screen.getByRole("menu", { name: "Your Kai menu" });
+    const menu = screen.getByRole("menu", { name: "Your Spear menu" });
     expect(menu).toBeVisible();
     expect(within(menu).getByRole("menuitem", { name: /Workspaces/ })).toBeVisible();
     expect(within(menu).getByRole("menuitem", { name: /Memory/ })).toBeVisible();
@@ -2137,10 +2137,10 @@ describe("Workshop React client", () => {
     expect(window.location.search).toBe("");
   });
 
-  it("opens the principal Workspaces destination from the Your Kai menu", async () => {
+  it("opens the principal Workspaces destination from the Your Spear menu", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
 
@@ -2163,7 +2163,7 @@ describe("Workshop React client", () => {
     fireEvent.keyDown(workspaceResize, { key: "ArrowLeft" });
     expect(workspaceResize).toHaveAttribute("aria-valuenow", "384");
     expect(
-      JSON.parse(sessionStorage.getItem("kai.workshop.context-layout.v4") ?? "null"),
+      JSON.parse(sessionStorage.getItem("spear.workshop.context-layout.v4") ?? "null"),
     ).toEqual({ width: 384 });
 
     await user.click(screen.getByRole("button", { name: "Back to conversation" }));
@@ -2180,7 +2180,7 @@ describe("Workshop React client", () => {
       agentId: requestedAgentId ?? "agt_00000000000000000000000000000001",
     }));
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     vi.mocked(loadWorkshopCapabilities).mockResolvedValue({
@@ -2243,7 +2243,7 @@ describe("Workshop React client", () => {
     fireEvent.keyDown(document, { key: "k", metaKey: true });
     const palette = await screen.findByRole("dialog", { name: "Help and actions" });
     expect(within(palette).getByRole("option", { name: /Show runtime status/ }))
-      .toHaveTextContent("Kai");
+      .toHaveTextContent("Spear");
     await user.click(within(palette).getByRole("option", { name: /Show runtime status/ }));
     await waitFor(() => {
       expect(screen.queryByRole("dialog", { name: "Help and actions" })).not.toBeInTheDocument();
@@ -2276,7 +2276,7 @@ describe("Workshop React client", () => {
   it("opens administrator webhook diagnostics from the action palette", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     vi.mocked(loadWorkshopCapabilities).mockResolvedValue({
@@ -2320,12 +2320,12 @@ describe("Workshop React client", () => {
   it("opens help and actions instead of sending slash text from an empty composer", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     render(<App />);
 
-    const composer = await screen.findByLabelText("Message Kai");
+    const composer = await screen.findByLabelText("Message Spear");
     await user.type(composer, "/");
 
     expect(await screen.findByRole("dialog", { name: "Help and actions" })).toBeVisible();
@@ -2336,7 +2336,7 @@ describe("Workshop React client", () => {
   it("keeps session forgetting in the profile menu and confirms it", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
 
@@ -2360,21 +2360,21 @@ describe("Workshop React client", () => {
   it("closes the profile menu with Escape", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
 
     render(<App />);
     await user.click(await screen.findByRole("button", { name: "Daniel profile" }));
-    expect(screen.getByRole("menu", { name: "Your Kai menu" })).toBeVisible();
+    expect(screen.getByRole("menu", { name: "Your Spear menu" })).toBeVisible();
     await user.keyboard("{Escape}");
-    expect(screen.queryByRole("menu", { name: "Your Kai menu" })).toBeNull();
+    expect(screen.queryByRole("menu", { name: "Your Spear menu" })).toBeNull();
   });
 
   it("protects unsaved preferences before leaving Settings", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     const confirm = vi.spyOn(window, "confirm").mockReturnValue(false);
@@ -2404,7 +2404,7 @@ describe("Workshop React client", () => {
   it("shows canonical runtime settings and switches an authorized workspace", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
 
@@ -2415,30 +2415,30 @@ describe("Workshop React client", () => {
     const workspaceSection = await openContextSection("Workspace");
     expect(within(workspaceSection).queryByText("Your workspace")).toBeNull();
     const selector = screen.getByLabelText("Your workspace");
-    expect(selector).toHaveValue("/Users/kai/Projects/kai");
+    expect(selector).toHaveValue("/Users/spear/Projects/spear");
     expect(screen.getByRole("option", { name: "Home" })).toHaveValue(
-      "/var/lib/kai/home/principal",
+      "/var/lib/spear/home/principal",
     );
     expect(
       screen.queryByRole("option", { name: "Home (home)" }),
     ).not.toBeInTheDocument();
-    await user.selectOptions(selector, "/var/lib/kai/home/principal");
+    await user.selectOptions(selector, "/var/lib/spear/home/principal");
 
     expect(switchWorkspace).toHaveBeenCalledWith(
       { channelId, token: "existing-session" },
-      "/var/lib/kai/home/principal",
+      "/var/lib/spear/home/principal",
       "sws_current",
     );
     await waitFor(() =>
       expect(screen.getByLabelText("Your workspace")).toHaveValue(
-        "/var/lib/kai/home/principal",
+        "/var/lib/spear/home/principal",
       ),
     );
   });
 
   it("keeps channel workspace and agent internals out of the context panel", async () => {
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId: secondChannelId, token: "existing-session" }),
     );
     vi.mocked(loadNavigation).mockResolvedValue(navigationWithGroup());
@@ -2457,16 +2457,16 @@ describe("Workshop React client", () => {
     expect(
       await within(workspaceSection).findByText("No shared workspace"),
     ).toBeVisible();
-    expect(within(workspaceSection).queryByText("Kai")).toBeNull();
+    expect(within(workspaceSection).queryByText("Spear")).toBeNull();
 
     const agentsSection = await openContextSection("Agents");
-    expect(within(agentsSection).getByText("Kai")).toBeVisible();
+    expect(within(agentsSection).getByText("Spear")).toBeVisible();
     expect(within(agentsSection).queryByText(runtimeProfileId)).toBeNull();
   });
 
   it("keeps operator runtime diagnostics in the Inspector", async () => {
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     vi.mocked(loadRuntimeLaneStatus).mockResolvedValue({
@@ -2492,7 +2492,7 @@ describe("Workshop React client", () => {
 
   it("shows a non-owner the agent owner's effective runtime without edit controls", async () => {
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "scott-session" }),
     );
     vi.mocked(loadNavigation).mockResolvedValue({
@@ -2520,7 +2520,7 @@ describe("Workshop React client", () => {
     expect(screen.getByText("codex")).toBeVisible();
     expect(screen.getByText("· openai")).toBeVisible();
     await openContextSection("Workspace");
-    expect(screen.queryByText("/Users/kai/Projects/kai")).toBeNull();
+    expect(screen.queryByText("/Users/spear/Projects/spear")).toBeNull();
     expect(screen.getByText("No shared workspace")).toBeVisible();
     expect(screen.queryByLabelText("Your workspace")).toBeNull();
     expect(loadSettingsWorkspace).not.toHaveBeenCalled();
@@ -2529,7 +2529,7 @@ describe("Workshop React client", () => {
 
   it("fetches the run trace incrementally on trace doorbells", async () => {
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     const traceEntry = (seq: number) => ({
@@ -2586,7 +2586,7 @@ describe("Workshop React client", () => {
 
   it("does not duplicate rows when a doorbell races the initial drain", async () => {
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     const page = {
@@ -2705,7 +2705,7 @@ describe("Workshop React client", () => {
   it("loads earlier history on demand and preserves the reader's position", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     vi.mocked(loadTimeline).mockResolvedValue({
@@ -2798,7 +2798,7 @@ describe("Workshop React client", () => {
     }
     vi.stubGlobal("IntersectionObserver", ControlledIntersectionObserver);
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId: secondChannelId, token: "existing-session" }),
     );
     vi.mocked(loadNavigation).mockResolvedValue(navigationWithGroup());
@@ -2883,7 +2883,7 @@ describe("Workshop React client", () => {
 
   it("updates ordinary unread navigation from canonical live and cross-tab changes", async () => {
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     vi.mocked(loadNavigation).mockResolvedValue(navigationWithGroup());
@@ -2961,7 +2961,7 @@ describe("Workshop React client", () => {
   it("opens at the latest message and preserves deliberate scroll position", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     let resolveTimeline: ((value: {
@@ -3025,7 +3025,7 @@ describe("Workshop React client", () => {
     ).toBeNull();
 
     scrollHeight = 1300;
-    await user.type(screen.getByLabelText("Message Kai"), "Show activity");
+    await user.type(screen.getByLabelText("Message Spear"), "Show activity");
     await user.click(screen.getByRole("button", { name: "Send" }));
     expect(await screen.findByLabelText("Agent activity")).toBeVisible();
     await waitFor(() => expect(timeline.scrollTop).toBe(1300));
@@ -3056,7 +3056,7 @@ describe("Workshop React client", () => {
   it("restores the conversation viewport after auxiliary workspace navigation", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     const scrollHeightDescriptor = Object.getOwnPropertyDescriptor(
@@ -3108,7 +3108,7 @@ describe("Workshop React client", () => {
         screen.queryByRole("button", { name: "Jump to latest messages" }),
       ).toBeNull();
 
-      await user.click(screen.getByRole("button", { name: "Kai" }));
+      await user.click(screen.getByRole("button", { name: "Spear" }));
       const restoredChannelTimeline = await screen.findByLabelText("Conversation timeline");
       expect(restoredChannelTimeline).not.toBe(notificationTimeline);
       await waitFor(() => expect(restoredChannelTimeline.scrollTop).toBe(100));
@@ -3140,7 +3140,7 @@ describe("Workshop React client", () => {
   it("offers jump-to-latest while reading history with no new arrivals", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     let resolveTimeline: ((value: TimelineSnapshot) => void) | null = null;
@@ -3199,18 +3199,18 @@ describe("Workshop React client", () => {
     expect(timeline.scrollTop).toBe(1100);
     expect(screen.queryByRole("button", { name: /Jump to latest|new message/ })).toBeNull();
     const viewports: unknown = JSON.parse(
-      sessionStorage.getItem("kai.workshop.timeline-viewports.v1") ?? "{}",
+      sessionStorage.getItem("spear.workshop.timeline-viewports.v1") ?? "{}",
     );
     expect((viewports as Record<string, { follow: boolean }>)[channelId]?.follow).toBe(true);
   });
 
   it("shows jump-to-latest on mount for a restored away-from-bottom viewport", async () => {
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     sessionStorage.setItem(
-      "kai.workshop.timeline-viewports.v1",
+      "spear.workshop.timeline-viewports.v1",
       JSON.stringify({ [channelId]: { follow: false, scrollTop: 100 } }),
     );
     let resolveTimeline: ((value: TimelineSnapshot) => void) | null = null;
@@ -3248,11 +3248,11 @@ describe("Workshop React client", () => {
     // bottom; the button must derive from the clamped geometry, not
     // the stored follow flag.
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     sessionStorage.setItem(
-      "kai.workshop.timeline-viewports.v1",
+      "spear.workshop.timeline-viewports.v1",
       JSON.stringify({ [channelId]: { follow: false, scrollTop: 900 } }),
     );
     let resolveTimeline: ((value: TimelineSnapshot) => void) | null = null;
@@ -3283,7 +3283,7 @@ describe("Workshop React client", () => {
 
   it("returns to enrollment and clears the tab session after revocation", async () => {
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     render(<App />);
@@ -3292,15 +3292,15 @@ describe("Workshop React client", () => {
     act(() => failStream?.(new AuthenticationError("Session revoked.")));
 
     expect(await screen.findByRole("alert")).toHaveTextContent("Session revoked.");
-    expect(localStorage.getItem("kai.workshop.client-credential.v1")).toBeNull();
-    expect(sessionStorage.getItem("kai.workshop.read-session.v1")).toBeNull();
-    expect(sessionStorage.getItem("kai.workshop.active-channel.v1")).toBeNull();
+    expect(localStorage.getItem("spear.workshop.client-credential.v1")).toBeNull();
+    expect(sessionStorage.getItem("spear.workshop.read-session.v1")).toBeNull();
+    expect(sessionStorage.getItem("spear.workshop.active-channel.v1")).toBeNull();
     expect(screen.getByLabelText("Enrollment token")).toBeVisible();
   });
 
   it("preserves an enrolled session while refreshing changed channel access", async () => {
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     vi.mocked(loadTimeline).mockRejectedValueOnce(
@@ -3330,10 +3330,10 @@ describe("Workshop React client", () => {
       (await screen.findAllByRole("heading", { name: /Replacement channel/ })).length,
     ).toBeGreaterThan(0);
     expect(screen.queryByLabelText("Enrollment token")).toBeNull();
-    expect(localStorage.getItem("kai.workshop.client-credential.v1")).toContain(
+    expect(localStorage.getItem("spear.workshop.client-credential.v1")).toContain(
       "existing-session",
     );
-    expect(sessionStorage.getItem("kai.workshop.active-channel.v1")).toContain(
+    expect(sessionStorage.getItem("spear.workshop.active-channel.v1")).toContain(
       secondChannelId,
     );
   });
@@ -3341,7 +3341,7 @@ describe("Workshop React client", () => {
   it("switches authorized channels without re-enrollment and isolates drafts", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     vi.mocked(loadTimeline).mockImplementation(async (selectedSession) => ({
@@ -3357,9 +3357,9 @@ describe("Workshop React client", () => {
     }));
     vi.mocked(loadRuntimeLaneStatus).mockImplementation(async (_session, agentId) => ({
       ...runtimeLaneStatus,
-      agentHandle: agentId?.endsWith("09") ? "qualification" : "kai",
+      agentHandle: agentId?.endsWith("09") ? "qualification" : "spear",
       agentId: agentId ?? runtimeLaneStatus.agentId,
-      agentName: agentId?.endsWith("09") ? "Qualification" : "Kai",
+      agentName: agentId?.endsWith("09") ? "Qualification" : "Spear",
       canManageRuntime: false,
       channelId: secondChannelId,
       processState: "hidden",
@@ -3372,7 +3372,7 @@ describe("Workshop React client", () => {
     render(<App />);
 
     expect(await screen.findByText(`History for ${channelId}`)).toBeVisible();
-    await user.type(screen.getByLabelText("Message Kai"), "Keep this draft");
+    await user.type(screen.getByLabelText("Message Spear"), "Keep this draft");
     await user.click(
       screen.getByRole("button", { name: /GitHub notifications/ }),
     );
@@ -3391,27 +3391,27 @@ describe("Workshop React client", () => {
       screen.getByText("Active delivery: GitHub → GitHub notifications"),
     ).toBeVisible();
     expect(document.querySelector(".notification-row")).not.toBeNull();
-    expect(screen.queryByLabelText("Message Kai")).toBeNull();
+    expect(screen.queryByLabelText("Message Spear")).toBeNull();
     expect(screen.getByText(/outbound-only/)).toBeVisible();
     expect(
       screen.getByText(
         "You can read this outbound channel, but you cannot send messages here.",
       ),
     ).toBeVisible();
-    expect(sessionStorage.getItem("kai.workshop.active-channel.v1")).toContain(
+    expect(sessionStorage.getItem("spear.workshop.active-channel.v1")).toContain(
       notificationChannelId,
     );
 
-    await user.click(screen.getByRole("button", { name: "Kai" }));
+    await user.click(screen.getByRole("button", { name: "Spear" }));
     expect(await screen.findByText(`History for ${channelId}`)).toBeVisible();
-    expect(screen.getByLabelText("Message Kai")).toHaveValue("Keep this draft");
+    expect(screen.getByLabelText("Message Spear")).toHaveValue("Keep this draft");
     expect(redeemEnrollment).not.toHaveBeenCalled();
   });
 
   it("does not claim one effective runtime for a multi-agent channel", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     const groupChannel = {
@@ -3474,20 +3474,20 @@ describe("Workshop React client", () => {
     await waitFor(() => expect(loadNavigation).toHaveBeenCalledTimes(1));
     expect((await screen.findAllByText("Live")).length).toBeGreaterThanOrEqual(1);
 
-    await user.click(screen.getByRole("button", { name: "Kai" }));
+    await user.click(screen.getByRole("button", { name: "Spear" }));
     expect(await screen.findByText(`History for ${channelId}`)).toBeVisible();
   });
 
   it("starts a fresh provider session for the explicit runtime lane", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     render(<App />);
 
     const action = await screen.findByRole("button", {
-      name: "Start a fresh provider session for Kai",
+      name: "Start a fresh provider session for Spear",
     });
     await user.click(action);
     expect(screen.getByText(/Conversation history, messages, memories, settings/)).toBeVisible();
@@ -3498,17 +3498,17 @@ describe("Workshop React client", () => {
       runtimeLaneStatus.agentId,
       expect.stringMatching(/^browser-[0-9a-f]{32}$/),
     ));
-    expect(await screen.findByText(/Fresh provider session ready for Kai/)).toHaveTextContent(
+    expect(await screen.findByText(/Fresh provider session ready for Spear/)).toHaveTextContent(
       "Revision aaaaaaaaaaaa",
     );
     expect(loadRuntimeLaneStatus).toHaveBeenCalledTimes(2);
-    expect(localStorage.getItem("kai.workshop.client-credential.v1")).toContain("existing-session");
+    expect(localStorage.getItem("spear.workshop.client-credential.v1")).toContain("existing-session");
   });
 
   it("creates a channel from the sidebar and opens it", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     vi.mocked(loadNavigation)
@@ -3558,7 +3558,7 @@ describe("Workshop React client", () => {
   it("opens channel creation immediately from auxiliary Workshop views", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
 
@@ -3578,7 +3578,7 @@ describe("Workshop React client", () => {
     );
     expect(screen.queryByRole("dialog", { name: "Create channel" })).toBeNull();
 
-    await user.click(screen.getByRole("button", { name: "Manage Kai" }));
+    await user.click(screen.getByRole("button", { name: "Manage Spear" }));
     expect(
       await screen.findByRole("heading", { name: "Agents", level: 1 }),
     ).toBeVisible();
@@ -3610,7 +3610,7 @@ describe("Workshop React client", () => {
       })),
     };
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId: secondChannelId, token: "existing-session" }),
     );
     vi.mocked(loadNavigation)
@@ -3710,7 +3710,7 @@ describe("Workshop React client", () => {
       })),
     };
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({
         channelId: humanDirectChannelId,
         token: "existing-session",
@@ -3772,7 +3772,7 @@ describe("Workshop React client", () => {
   it("inserts member mentions as plain text and submits them canonically", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId: secondChannelId, token: "existing-session" }),
     );
     vi.mocked(loadNavigation).mockResolvedValue(navigationWithGroup());
@@ -3787,21 +3787,21 @@ describe("Workshop React client", () => {
     const composer = await screen.findByLabelText(
       "Message Wake policy qualification",
     );
-    await user.type(composer, "@ka");
-    await user.click(screen.getByRole("option", { name: "@kai — Kai — agent" }));
-    expect(composer).toHaveValue("@kai ");
+    await user.type(composer, "@sp");
+    await user.click(screen.getByRole("option", { name: "@spear — Spear — agent" }));
+    expect(composer).toHaveValue("@spear ");
     await user.type(composer, "reply plainly{Enter}");
 
     await waitFor(() => expect(submitCommand).toHaveBeenCalledOnce());
     expect(vi.mocked(submitCommand).mock.calls[0]?.[2]).toBe(
-      "@kai reply plainly",
+      "@spear reply plainly",
     );
   });
 
   it("shows a human handle with secondary display name only when the human is a channel member", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId: secondChannelId, token: "existing-session" }),
     );
     const groupNavigation = navigationWithGroup();
@@ -3842,7 +3842,7 @@ describe("Workshop React client", () => {
   it("lets a channel owner add an eligible human member", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId: secondChannelId, token: "existing-session" }),
     );
     vi.mocked(loadNavigation).mockResolvedValue(
@@ -3887,7 +3887,7 @@ describe("Workshop React client", () => {
     const user = userEvent.setup();
     observeMessagesAsVisible();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId: secondChannelId, token: "existing-session" }),
     );
     const root = {
@@ -3904,7 +3904,7 @@ describe("Workshop React client", () => {
         },
         {
           avatar: null,
-          displayName: "Kai",
+          displayName: "Spear",
           kind: "agent" as const,
           principalId: "prn_00000000000000000000000000000002",
         },
@@ -4015,7 +4015,7 @@ describe("Workshop React client", () => {
     const composer = within(context).getByLabelText("Reply in Wake policy qualification");
     expect(composer).toHaveAttribute("rows", "1");
     expect(composer).toHaveAttribute("placeholder", "Reply…");
-    await user.type(composer, "@Kai continue here");
+    await user.type(composer, "@Spear continue here");
     const sendReply = within(context).getByRole("button", { name: "Send reply" });
     expect(sendReply).toHaveTextContent("");
     expect(sendReply.querySelector("svg")).not.toBeNull();
@@ -4025,7 +4025,7 @@ describe("Workshop React client", () => {
     expect(submitCommand).toHaveBeenCalledWith(
       { channelId: secondChannelId, token: "existing-session" },
       expect.stringMatching(/^browser-/),
-      "@Kai continue here",
+      "@Spear continue here",
       null,
       root.messageId,
     );
@@ -4035,7 +4035,7 @@ describe("Workshop React client", () => {
 
   it("shows only a reply icon for a message without replies", async () => {
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId: secondChannelId, token: "existing-session" }),
     );
     vi.mocked(loadNavigation).mockResolvedValue(navigationWithGroup());
@@ -4056,7 +4056,7 @@ describe("Workshop React client", () => {
   it("offers monochrome hover actions and lays coloured reactions above replies", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId: secondChannelId, token: "existing-session" }),
     );
     vi.mocked(loadNavigation).mockResolvedValue(navigationWithGroup());
@@ -4083,8 +4083,8 @@ describe("Workshop React client", () => {
           principalId: "prn_00000000000000000000000000000001",
         },
         {
-          displayName: "Kai",
-          handle: "kai",
+          displayName: "Spear",
+          handle: "spear",
           kind: "agent",
           principalId: "prn_00000000000000000000000000000002",
         },
@@ -4093,7 +4093,7 @@ describe("Workshop React client", () => {
 
     render(<App />);
     const actions = await screen.findByRole("group", {
-      name: "Actions for message from Kai",
+      name: "Actions for message from Spear",
     });
     const reactionAction = within(actions).getByRole("button", {
       name: "Add reaction",
@@ -4136,8 +4136,8 @@ describe("Workshop React client", () => {
     const reactors = await screen.findByRole("tooltip");
     expect(reactors).toHaveTextContent("Daniel");
     expect(reactors).toHaveTextContent("Human · @daniel");
-    expect(reactors).toHaveTextContent("Kai");
-    expect(reactors).toHaveTextContent("Agent · @kai");
+    expect(reactors).toHaveTextContent("Spear");
+    expect(reactors).toHaveTextContent("Agent · @spear");
     expect(loadMessageReactors).toHaveBeenCalledWith(
       { channelId: secondChannelId, token: "existing-session" },
       historyMessage.messageId,
@@ -4156,7 +4156,7 @@ describe("Workshop React client", () => {
   it("shows and dismisses authoritative agent engagement", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId: secondChannelId, token: "existing-session" }),
     );
     vi.mocked(loadNavigation).mockResolvedValue(
@@ -4171,7 +4171,7 @@ describe("Workshop React client", () => {
     render(<App />);
     await openContextSection("Agents");
     expect(await screen.findByText("Awake in this channel")).toBeVisible();
-    await user.click(screen.getByRole("button", { name: "Dismiss Kai" }));
+    await user.click(screen.getByRole("button", { name: "Dismiss Spear" }));
 
     await waitFor(() => expect(dismissChannelAgent).toHaveBeenCalledOnce());
     expect(vi.mocked(dismissChannelAgent).mock.calls[0]?.[1]).toBe(
@@ -4183,7 +4183,7 @@ describe("Workshop React client", () => {
   it("shows standing state, owner controls, and contribution provenance", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId: secondChannelId, token: "existing-session" }),
     );
     vi.mocked(loadNavigation).mockResolvedValue(
@@ -4200,8 +4200,8 @@ describe("Workshop React client", () => {
       subscriptions: [
         {
           agentDefinitionId: definitionId,
-          agentDisplayName: "Kai",
-          agentHandle: "kai",
+          agentDisplayName: "Spear",
+          agentHandle: "spear",
           agentId: agentDefinition.agentId,
           agentRevisionId: revisionId,
           channelPolicyVersion: 1,
@@ -4235,7 +4235,7 @@ describe("Workshop React client", () => {
     expect(await screen.findByTitle("Agent contribution from standing participation")).toBeVisible();
     expect(screen.queryByRole("checkbox", { name: /Standing participation/ })).toBeNull();
     expect(screen.getByRole("button", {
-      name: "Dismiss Kai from standing participation",
+      name: "Dismiss Spear from standing participation",
     })).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Channel settings" }));
     const settings = await screen.findByRole("dialog", { name: /^Settings for # / });
@@ -4254,7 +4254,7 @@ describe("Workshop React client", () => {
   it("shows non-owner members read-only channel settings", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId: secondChannelId, token: "existing-session" }),
     );
     vi.mocked(loadNavigation).mockResolvedValue(
@@ -4289,7 +4289,7 @@ describe("Workshop React client", () => {
   it("lets a channel owner manage explicit sponsored agent attachments", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId: secondChannelId, token: "existing-session" }),
     );
     vi.mocked(loadNavigation).mockResolvedValue(
@@ -4311,9 +4311,9 @@ describe("Workshop React client", () => {
     expect(agentsSection).toHaveAttribute("open");
     const dialog = await screen.findByRole("dialog", { name: "Channel agents" });
     expect(within(dialog).getByText(/sponsored by Daniel/i)).toBeVisible();
-    const kai = within(dialog).getByRole("checkbox", { name: /Kai/ });
-    expect(kai).toBeChecked();
-    await user.click(kai);
+    const spear = within(dialog).getByRole("checkbox", { name: /Spear/ });
+    expect(spear).toBeChecked();
+    await user.click(spear);
     await user.click(within(dialog).getByRole("button", { name: "Save" }));
 
     await waitFor(() => expect(detachChannelAgent).toHaveBeenCalledOnce());
@@ -4327,7 +4327,7 @@ describe("Workshop React client", () => {
   it("groups direct messages and presents human conversations without agent controls", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     const guidedAgentName = "Guided qualification";
@@ -4379,7 +4379,7 @@ describe("Workshop React client", () => {
       `Your conversation with ${guidedAgentName} is the same in every browser and app.`,
     )).toBeVisible();
     expect(screen.queryByText(
-      "Your conversation with Kai is the same in every browser and app.",
+      "Your conversation with Spear is the same in every browser and app.",
     )).toBeNull();
 
     await user.click(screen.getByRole("button", { name: "Scott" }));
@@ -4404,7 +4404,7 @@ describe("Workshop React client", () => {
   it("discovers a human from Direct messages and reuses the canonical conversation", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     vi.mocked(loadTimeline).mockImplementation(async (selectedSession) => ({
@@ -4438,7 +4438,7 @@ describe("Workshop React client", () => {
   it("clears a failed people picker when it is closed and reopened", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     vi.mocked(loadWorkshopHumans)
@@ -4496,7 +4496,7 @@ describe("Workshop React client", () => {
     vi.mocked(loadAgentDefinitions).mockResolvedValue([archivedDefinition]);
     vi.mocked(loadAgentEnablements).mockResolvedValue([]);
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
 
@@ -4512,19 +4512,19 @@ describe("Workshop React client", () => {
         "Sending messages from Workshop is not available for this conversation yet.",
       ),
     ).toBeNull();
-    expect(screen.queryByRole("button", { name: "Kai" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Spear" })).toBeNull();
 
     await user.click(
       screen.getByRole("button", { name: "Your drafts and archived agents" }),
     );
     const archive = await screen.findByRole("dialog", { name: "Agent drafts and archive" });
-    expect(within(archive).getByText("Kai")).toBeVisible();
+    expect(within(archive).getByText("Spear")).toBeVisible();
     const openArchivedConversation = within(archive).getByRole("button", {
-      name: "Open archived conversation with Kai",
+      name: "Open archived conversation with Spear",
     });
     expect(openArchivedConversation).toBeVisible();
     expect(
-      within(archive).getByRole("button", { name: "View archived agent Kai" }),
+      within(archive).getByRole("button", { name: "View archived agent Spear" }),
     ).toBeVisible();
     await user.click(openArchivedConversation);
     expect(screen.queryByRole("dialog", { name: "Agent drafts and archive" })).toBeNull();
@@ -4564,32 +4564,32 @@ describe("Workshop React client", () => {
     vi.mocked(loadAgentDefinitions).mockResolvedValue([]);
     vi.mocked(loadAgentEnablements).mockResolvedValue([]);
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
 
     render(<App />);
 
     await screen.findByText("Canonical history is ready.");
-    expect(screen.queryByRole("button", { name: "Kai" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Spear" })).toBeNull();
     await userEvent.setup().click(
       screen.getByRole("button", { name: "Your drafts and archived agents" }),
     );
     const archive = await screen.findByRole("dialog", { name: "Agent drafts and archive" });
     expect(
       within(archive).getByRole("button", {
-        name: "Open archived conversation with Kai",
+        name: "Open archived conversation with Spear",
       }),
     ).toBeVisible();
     expect(
-      within(archive).queryByRole("button", { name: "View archived agent Kai" }),
+      within(archive).queryByRole("button", { name: "View archived agent Spear" }),
     ).toBeNull();
   });
 
   it("opens agent management from the sidebar and starts a direct conversation", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     render(<App />);
@@ -4617,16 +4617,16 @@ describe("Workshop React client", () => {
     await user.click(closeCreation);
     expect(screen.queryByRole("dialog", { name: "Create agent" })).toBeNull();
     expect(window.location.search).toBe("?view=agents");
-    const manageKai = screen.getByRole("button", { name: "Manage Kai" });
+    const manageSpear = screen.getByRole("button", { name: "Manage Spear" });
     // Agent names render at plain weight like channel names, not in <strong>.
-    expect(manageKai).toHaveTextContent("Kai");
-    expect(manageKai.querySelector("strong")).toBeNull();
-    await user.click(manageKai);
+    expect(manageSpear).toHaveTextContent("Spear");
+    expect(manageSpear.querySelector("strong")).toBeNull();
+    await user.click(manageSpear);
 
     expect(await screen.findByRole("heading", { name: "Agents", level: 1 })).toBeVisible();
     expect(document.querySelector(".breadcrumbs")).toBeNull();
-    expect(within(manageKai).getByLabelText("Open")).toHaveClass("live-pip");
-    expect(screen.getByRole("heading", { name: "Kai", level: 2 })).toBeVisible();
+    expect(within(manageSpear).getByLabelText("Open")).toHaveClass("live-pip");
+    expect(screen.getByRole("heading", { name: "Spear", level: 2 })).toBeVisible();
     expect(screen.queryByText("Owner runtime")).toBeNull();
     expect(screen.queryByText("Runtime active")).toBeNull();
     expect(screen.queryByLabelText("Authorized runtime")).toBeNull();
@@ -4650,7 +4650,7 @@ describe("Workshop React client", () => {
     expect(streamPrincipalEvents).toHaveBeenCalledTimes(1);
 
     const startConversation = screen.getByRole("button", {
-      name: "Start conversation with Kai",
+      name: "Start conversation with Spear",
     });
     expect(startConversation).toHaveClass("agent-conversation-button");
     expect(startConversation.querySelector("svg")).toBeInTheDocument();
@@ -4672,13 +4672,13 @@ describe("Workshop React client", () => {
       },
     ]);
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     render(<App />);
 
     await screen.findByText("Canonical history is ready.");
-    await user.click(screen.getByRole("button", { name: "Manage Kai" }));
+    await user.click(screen.getByRole("button", { name: "Manage Spear" }));
 
     expect(
       await screen.findByText(
@@ -4712,13 +4712,13 @@ describe("Workshop React client", () => {
       },
     ]);
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     render(<App />);
 
     await screen.findByText("Canonical history is ready.");
-    await user.click(screen.getByRole("button", { name: "Manage Kai" }));
+    await user.click(screen.getByRole("button", { name: "Manage Spear" }));
 
     const disclosure = await screen.findByText("Advanced execution profile");
     expect(disclosure).toBeVisible();
@@ -4741,7 +4741,7 @@ describe("Workshop React client", () => {
       })),
     });
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     render(<App />);
@@ -4806,7 +4806,7 @@ describe("Workshop React client", () => {
       conversationStarted: false,
     };
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     render(<App />);
@@ -4837,18 +4837,18 @@ describe("Workshop React client", () => {
     await user.selectOptions(within(dialog).getByLabelText("Backend"), "codex:openai");
     expect(within(dialog).getByLabelText("Model")).toHaveValue("gpt-5.6-sol");
     expect(within(dialog).getByText(/protected default for codex · openai/)).toBeVisible();
-    await user.selectOptions(within(dialog).getByLabelText("Workspace"), "/srv/workspaces/kai");
+    await user.selectOptions(within(dialog).getByLabelText("Workspace"), "/srv/workspaces/spear");
     await user.click(within(dialog).getByRole("button", { name: "Continue" }));
 
     expect(within(dialog).getByRole("heading", { name: "Review" })).toBeVisible();
     expect(within(dialog).getByText("codex · openai")).toBeVisible();
     expect(within(dialog).getByText("GPT-5.6 Sol")).toBeVisible();
-    expect(within(dialog).getByText("kai")).toBeVisible();
+    expect(within(dialog).getByText("spear")).toBeVisible();
     expect(within(dialog).getByText(/will not start a direct conversation/)).toBeVisible();
     await user.click(within(dialog).getByRole("button", { name: "Back to Runtime" }));
     expect(within(dialog).getByLabelText("Backend")).toHaveValue("codex:openai");
     expect(within(dialog).getByLabelText("Model")).toHaveValue("gpt-5.6-sol");
-    expect(within(dialog).getByLabelText("Workspace")).toHaveValue("/srv/workspaces/kai");
+    expect(within(dialog).getByLabelText("Workspace")).toHaveValue("/srv/workspaces/spear");
     await user.click(within(dialog).getByRole("button", { name: "Continue" }));
     await user.click(within(dialog).getByRole("button", { name: "Create agent" }));
 
@@ -4880,7 +4880,7 @@ describe("Workshop React client", () => {
         purpose: "Build reviewed changes.",
         runtimeProfileId,
         timeoutSeconds: 300,
-        workspace: "/srv/workspaces/kai",
+        workspace: "/srv/workspaces/spear",
       }),
     );
     expect(createAgentDefinition).not.toHaveBeenCalled();
@@ -4908,7 +4908,7 @@ describe("Workshop React client", () => {
       ],
     });
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     render(<App />);
@@ -4963,7 +4963,7 @@ describe("Workshop React client", () => {
       purpose: "Qualify recovery.",
       runtimeProfileId,
       timeoutSeconds: 300,
-      workspace: "/srv/workspaces/kai",
+      workspace: "/srv/workspaces/spear",
     };
     vi.mocked(loadAgentProvisioningSetups).mockResolvedValue([{
       input: savedInput,
@@ -4975,7 +4975,7 @@ describe("Workshop React client", () => {
       `/workshop/?view=agents&new=1&setup=${savedProvisioning.operationId}`,
     );
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     render(<App />);
@@ -5001,7 +5001,7 @@ describe("Workshop React client", () => {
         `&setup=${agentProvisioning.operationId}`,
     );
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     render(<App />);
@@ -5032,7 +5032,7 @@ describe("Workshop React client", () => {
     vi.mocked(loadAgentCreationOptions).mockResolvedValue(blockedOptions);
     vi.mocked(createAgentDefinition).mockResolvedValue(draftDefinition);
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     render(<App />);
@@ -5150,16 +5150,16 @@ describe("Workshop React client", () => {
       qualificationEnablement,
     ]);
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     render(<App />);
 
     await screen.findByText("Canonical history is ready.");
     const sidebar = within(screen.getByLabelText("Workshop navigation"));
-    expect(sidebar.getByRole("button", { name: "Kai" })).toBeVisible();
+    expect(sidebar.getByRole("button", { name: "Spear" })).toBeVisible();
     expect(sidebar.queryByRole("button", { name: "Qualification agent" })).toBeNull();
-    expect(sidebar.getByRole("button", { name: "Manage Kai" })).toBeVisible();
+    expect(sidebar.getByRole("button", { name: "Manage Spear" })).toBeVisible();
     expect(
       sidebar.getByRole("button", { name: "Manage Qualification agent" }),
     ).toBeVisible();
@@ -5266,18 +5266,18 @@ describe("Workshop React client", () => {
     });
     vi.mocked(startAgentConversation).mockResolvedValue(started);
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     render(<App />);
 
     await screen.findByText("Canonical history is ready.");
-    await user.click(screen.getByRole("button", { name: "Manage Kai" }));
+    await user.click(screen.getByRole("button", { name: "Manage Spear" }));
 
     expect(screen.queryByText("Enable conversation")).toBeNull();
     expect(screen.queryByText("Conversation access")).toBeNull();
     await user.click(
-      await screen.findByRole("button", { name: "Start conversation with Kai" }),
+      await screen.findByRole("button", { name: "Start conversation with Spear" }),
     );
 
     await waitFor(() => expect(enableAgentDefinition).toHaveBeenCalledOnce());
@@ -5337,18 +5337,18 @@ describe("Workshop React client", () => {
       danielArchivedDefinition,
     ]);
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     render(<App />);
 
     await screen.findByText("Canonical history is ready.");
-    await user.click(screen.getByRole("button", { name: "Manage Kai" }));
+    await user.click(screen.getByRole("button", { name: "Manage Spear" }));
 
     expect(await screen.findByText("Owned and managed by Daniel.")).toBeVisible();
     expect(screen.queryByText("Conversation access")).toBeNull();
     expect(
-      screen.getByRole("button", { name: "Start conversation with Kai" }),
+      screen.getByRole("button", { name: "Start conversation with Spear" }),
     ).toBeVisible();
     expect(screen.queryByText("Owner controls")).toBeNull();
     expect(screen.queryByText("Runtime active")).toBeNull();
@@ -5438,7 +5438,7 @@ describe("Workshop React client", () => {
       channelId: selectedSession.channelId,
     }));
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
 
@@ -5522,7 +5522,7 @@ describe("Workshop React client", () => {
   it("collapses the navigation to labeled icons and restores its layout", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     render(<App />);
@@ -5532,14 +5532,14 @@ describe("Workshop React client", () => {
     await user.click(screen.getByRole("button", { name: "Collapse navigation" }));
 
     expect(navigationPanel).toHaveClass("collapsed");
-    const kaiDirectMessage = screen.getByRole("button", { name: "Kai" });
-    expect(kaiDirectMessage).toBeVisible();
-    expect(within(kaiDirectMessage).getByText("K")).toHaveClass("channel-agent-avatar");
-    expect(within(screen.getByRole("button", { name: "Manage Kai" })).getByText("K"))
+    const spearDirectMessage = screen.getByRole("button", { name: "Spear" });
+    expect(spearDirectMessage).toBeVisible();
+    expect(within(spearDirectMessage).getByText("S")).toHaveClass("channel-agent-avatar");
+    expect(within(screen.getByRole("button", { name: "Manage Spear" })).getByText("S"))
       .toHaveClass("mini-avatar");
     expect(screen.getByRole("button", { name: "Scott" })).toBeVisible();
     expect(screen.queryByRole("button", { name: "Create channel" })).toBeNull();
-    expect(sessionStorage.getItem("kai.workshop.sidebar-layout.v4")).toContain(
+    expect(sessionStorage.getItem("spear.workshop.sidebar-layout.v4")).toContain(
       '"collapsed":true',
     );
 
@@ -5550,7 +5550,7 @@ describe("Workshop React client", () => {
 
   it("resizes navigation with an accessible separator", async () => {
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     const { container } = render(<App />);
@@ -5570,7 +5570,7 @@ describe("Workshop React client", () => {
 
   it("resizes the context pane with an accessible separator", async () => {
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     const { container } = render(<App />);
@@ -5589,14 +5589,14 @@ describe("Workshop React client", () => {
     );
     expect(resizeHandle).toHaveAttribute("aria-valuenow", "384");
     expect(
-      JSON.parse(sessionStorage.getItem("kai.workshop.context-layout.v4") ?? "null"),
+      JSON.parse(sessionStorage.getItem("spear.workshop.context-layout.v4") ?? "null"),
     ).toEqual({ width: 384 });
   });
 
   it("submits over LAN HTTP and reuses the command identity on retry", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     const getRandomValues = vi.fn((array: Uint8Array): Uint8Array => {
@@ -5614,7 +5614,7 @@ describe("Workshop React client", () => {
     render(<App />);
     expect(await screen.findByText("Canonical history is ready.")).toBeVisible();
 
-    await user.type(screen.getByLabelText("Message Kai"), "Hello from Workshop");
+    await user.type(screen.getByLabelText("Message Spear"), "Hello from Workshop");
     await user.click(screen.getByRole("button", { name: "Send" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "Backend temporarily unavailable.",
@@ -5633,13 +5633,13 @@ describe("Workshop React client", () => {
       vi.mocked(submitCommand).mock.calls[0],
     );
     expect(getRandomValues).toHaveBeenCalledTimes(1);
-    expect(screen.getByLabelText("Message Kai")).toHaveValue("");
+    expect(screen.getByLabelText("Message Spear")).toHaveValue("");
   });
 
   it("submits a file-only command and clears the selected attachment on success", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     const getRandomValues = vi.fn((array: Uint8Array): Uint8Array => {
@@ -5681,7 +5681,7 @@ describe("Workshop React client", () => {
 
   it("renders canonical artifact metadata from the timeline", async () => {
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     vi.mocked(loadTimeline).mockResolvedValueOnce({
@@ -5715,7 +5715,7 @@ describe("Workshop React client", () => {
   it("sends the draft on Enter and keeps Shift+Enter as a newline", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     render(<App />);
@@ -5723,7 +5723,7 @@ describe("Workshop React client", () => {
 
     // Enter on an empty composer must not submit; the send path rejects
     // blank drafts regardless of how submission is triggered.
-    const composer = screen.getByLabelText("Message Kai");
+    const composer = screen.getByLabelText("Message Spear");
     await user.click(composer);
     await user.keyboard("{Enter}");
     expect(submitCommand).not.toHaveBeenCalled();
@@ -5752,7 +5752,7 @@ describe("Workshop React client", () => {
   it("accepts work asynchronously and exposes an exact run Stop control", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     const acceptedRun: WorkshopRun = {
@@ -5777,11 +5777,11 @@ describe("Workshop React client", () => {
     render(<App />);
     expect(await screen.findByText("Canonical history is ready.")).toBeVisible();
 
-    await user.type(screen.getByLabelText("Message Kai"), "Take your time");
+    await user.type(screen.getByLabelText("Message Spear"), "Take your time");
     await user.click(screen.getByRole("button", { name: "Send" }));
 
     expect(await screen.findByText("accepted")).toBeVisible();
-    const composer = screen.getByLabelText("Message Kai");
+    const composer = screen.getByLabelText("Message Spear");
     expect(composer).toHaveValue("");
     expect(composer).toBeDisabled();
     expect(screen.queryByRole("button", { name: "Send" })).toBeNull();
@@ -5806,16 +5806,16 @@ describe("Workshop React client", () => {
     vi.mocked(loadNavigation).mockResolvedValue(groupNavigation);
     vi.mocked(loadRuntimeLaneStatus).mockImplementation(async (_session, requestedAgentId) => ({
       ...runtimeLaneStatus,
-      agentHandle: requestedAgentId === secondAgentId ? "nova" : "kai",
+      agentHandle: requestedAgentId === secondAgentId ? "nova" : "spear",
       agentId: requestedAgentId ?? completedRun.agentId,
-      agentName: requestedAgentId === secondAgentId ? "Nova" : "Kai",
+      agentName: requestedAgentId === secondAgentId ? "Nova" : "Spear",
     }));
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId: secondChannelId, token: "existing-session" }),
     );
     const inboundMessageId = "msg_00000000000000000000000000000030";
-    const kaiRun: WorkshopRun = {
+    const spearRun: WorkshopRun = {
       ...completedRun,
       channelId: secondChannelId,
       inboundMessageId,
@@ -5825,7 +5825,7 @@ describe("Workshop React client", () => {
       terminalAt: null,
     };
     const novaRun: WorkshopRun = {
-      ...kaiRun,
+      ...spearRun,
       acceptedAt: "2026-08-13T09:00:00.100Z",
       agentId: secondAgentId,
       runId: "run_00000000000000000000000000000032",
@@ -5833,7 +5833,7 @@ describe("Workshop React client", () => {
     vi.mocked(submitCommand).mockResolvedValueOnce({
       acceptance: "newly_accepted",
       messageId: inboundMessageId,
-      runs: [kaiRun, novaRun],
+      runs: [spearRun, novaRun],
     });
     vi.mocked(cancelRun).mockResolvedValueOnce({
       ...novaRun,
@@ -5852,7 +5852,7 @@ describe("Workshop React client", () => {
     await user.click(screen.getByRole("button", { name: "Send" }));
 
     const dock = await screen.findByLabelText("Agent activity");
-    expect(within(dock).getByText("Kai")).toBeVisible();
+    expect(within(dock).getByText("Spear")).toBeVisible();
     expect(within(dock).getByText("Nova")).toBeVisible();
     expect(screen.getByLabelText("Message Wake policy qualification")).toBeDisabled();
     expect(screen.getByRole("button", { name: "Stop all agent runs" })).toBeVisible();
@@ -5865,22 +5865,22 @@ describe("Workshop React client", () => {
         text: "Nova draft.",
       });
       handlers?.onRunPreview({
-        agentId: kaiRun.agentId,
-        runId: kaiRun.runId,
+        agentId: spearRun.agentId,
+        runId: spearRun.runId,
         sequence: 2,
-        text: "Kai draft.",
+        text: "Spear draft.",
       });
     });
     expect(await screen.findByText("Nova draft.")).toBeVisible();
-    expect(screen.getByText("Kai draft.")).toBeVisible();
+    expect(screen.getByText("Spear draft.")).toBeVisible();
 
     const startedNova = {
       ...novaRun,
       startedAt: "2026-08-13T09:00:01Z",
       status: "started" as const,
     };
-    const startedKai = {
-      ...kaiRun,
+    const startedSpear = {
+      ...spearRun,
       startedAt: "2026-08-13T09:00:02Z",
       status: "started" as const,
     };
@@ -5898,23 +5898,23 @@ describe("Workshop React client", () => {
         {
           eventPosition: 32,
           occurredAt: "2026-08-13T09:00:02Z",
-          run: startedKai,
+          run: startedSpear,
           transition: "run.started",
         },
         "32",
       );
     });
-    const kaiAnswer: TimelineMessage = {
+    const spearAnswer: TimelineMessage = {
       ...historyMessage,
-      body: "Kai answer.",
+      body: "Spear answer.",
       channelId: secondChannelId,
       eventPosition: 33,
       messageId: "msg_00000000000000000000000000000033",
-      sourceRunId: kaiRun.runId,
+      sourceRunId: spearRun.runId,
     };
-    act(() => handlers?.onMessage(kaiAnswer, "33"));
-    expect(await screen.findByText("Kai answer.")).toBeVisible();
-    expect(screen.queryByText("Kai draft.")).toBeNull();
+    act(() => handlers?.onMessage(spearAnswer, "33"));
+    expect(await screen.findByText("Spear answer.")).toBeVisible();
+    expect(screen.queryByText("Spear draft.")).toBeNull();
     expect(screen.getByText("Nova draft.")).toBeVisible();
 
     act(() =>
@@ -5922,7 +5922,7 @@ describe("Workshop React client", () => {
         {
           eventPosition: 34,
           occurredAt: "2026-08-13T09:00:03Z",
-          run: { ...startedKai, resultMessageId: kaiAnswer.messageId, status: "completed", terminalAt: "2026-08-13T09:00:03Z" },
+          run: { ...startedSpear, resultMessageId: spearAnswer.messageId, status: "completed", terminalAt: "2026-08-13T09:00:03Z" },
           transition: "run.completed",
         },
         "34",
@@ -5946,12 +5946,12 @@ describe("Workshop React client", () => {
     vi.mocked(loadNavigation).mockResolvedValue(navigationWithTwoAgentGroup());
     vi.mocked(loadRuntimeLaneStatus).mockImplementation(async (_session, requestedAgentId) => ({
       ...runtimeLaneStatus,
-      agentHandle: requestedAgentId === secondAgentId ? "nova" : "kai",
+      agentHandle: requestedAgentId === secondAgentId ? "nova" : "spear",
       agentId: requestedAgentId ?? completedRun.agentId,
-      agentName: requestedAgentId === secondAgentId ? "Nova" : "Kai",
+      agentName: requestedAgentId === secondAgentId ? "Nova" : "Spear",
     }));
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId: secondChannelId, token: "existing-session" }),
     );
     const firstRun: WorkshopRun = {
@@ -6014,11 +6014,11 @@ describe("Workshop React client", () => {
       runId: "run_00000000000000000000000000000032",
     };
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     sessionStorage.setItem(
-      "kai.workshop.active-runs.v2",
+      "spear.workshop.active-runs.v2",
       JSON.stringify({ [channelId]: [firstRun.runId, secondRun.runId] }),
     );
     vi.mocked(loadRun).mockImplementation(async (_session, runId) =>
@@ -6033,13 +6033,13 @@ describe("Workshop React client", () => {
       secondRun.runId,
     ]);
     expect(await screen.findByLabelText("Agent activity")).toBeVisible();
-    expect(screen.getByLabelText("Message Kai")).toBeDisabled();
+    expect(screen.getByLabelText("Message Spear")).toBeDisabled();
   });
 
   it("updates run activity from the live stream without polling run state", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     const acceptedRun: WorkshopRun = {
@@ -6057,7 +6057,7 @@ describe("Workshop React client", () => {
     render(<App />);
     expect(await screen.findByText("Canonical history is ready.")).toBeVisible();
 
-    await user.type(screen.getByLabelText("Message Kai"), "Inspect the event stream");
+    await user.type(screen.getByLabelText("Message Spear"), "Inspect the event stream");
     await user.click(screen.getByRole("button", { name: "Send" }));
     expect(await screen.findByText("Queued for the configured agent.")).toBeVisible();
 
@@ -6117,7 +6117,7 @@ describe("Workshop React client", () => {
   it("keeps a streamed terminal state when it arrives before command acceptance", async () => {
     const user = userEvent.setup();
     sessionStorage.setItem(
-      "kai.workshop.read-session.v1",
+      "spear.workshop.read-session.v1",
       JSON.stringify({ channelId, token: "existing-session" }),
     );
     const acceptedRun: WorkshopRun = {
@@ -6139,13 +6139,13 @@ describe("Workshop React client", () => {
     render(<App />);
     expect(await screen.findByText("Canonical history is ready.")).toBeVisible();
 
-    await user.type(screen.getByLabelText("Message Kai"), "Finish very quickly");
+    await user.type(screen.getByLabelText("Message Spear"), "Finish very quickly");
     const submitting = user.click(screen.getByRole("button", { name: "Send" }));
     await waitFor(() => expect(submitCommand).toHaveBeenCalledOnce());
     const sendingButton = screen.getByRole("button", { name: "Sending…" });
     expect(sendingButton).toBeDisabled();
     expect(sendingButton).toHaveAttribute("aria-busy", "true");
-    expect(screen.getByLabelText("Message Kai")).toBeDisabled();
+    expect(screen.getByLabelText("Message Spear")).toBeDisabled();
     act(() =>
       handlers?.onRunActivity(
         {
@@ -6167,7 +6167,7 @@ describe("Workshop React client", () => {
     await submitting;
 
     expect(await screen.findByText("The agent completed this request.")).toBeVisible();
-    expect(screen.getByLabelText("Message Kai")).toBeEnabled();
+    expect(screen.getByLabelText("Message Spear")).toBeEnabled();
     expect(screen.queryByText("Queued for the configured agent.")).toBeNull();
   });
 });

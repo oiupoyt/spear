@@ -1,10 +1,10 @@
 /*
- * Curated Workshop themes mapped to Kai's semantic color contract.
+ * Curated Workshop themes mapped to Spear's semantic color contract.
  * Source revisions, licenses, and accessibility adaptations are recorded in
  * workshop-client/THEME_SOURCES.md.
  */
 
-/* Atom One Dark is Kai Workshop's original palette and remains the default. */
+/* Atom One Dark is Spear Workshop's original palette and remains the default. */
 :root,
 :root[data-workshop-theme="atom-one-dark"] {
   color-scheme: dark;

@@ -36,7 +36,7 @@ describe("Action palette", () => {
     const close = vi.fn();
     render(<ActionPalette
       actions={[
-        action("runtime.status.read", "Show runtime status", "Kai"),
+        action("runtime.status.read", "Show runtime status", "Spear"),
         action("memory.manage", "Open memory"),
       ]}
       error={null}
@@ -46,7 +46,7 @@ describe("Action palette", () => {
     />);
 
     expect(screen.getByRole("dialog", { name: "Help and actions" })).toBeVisible();
-    expect(screen.getByRole("option", { name: /Show runtime status/ })).toHaveTextContent("Kai");
+    expect(screen.getByRole("option", { name: /Show runtime status/ })).toHaveTextContent("Spear");
     await user.type(screen.getByRole("combobox", { name: "Search actions" }), "memory");
     expect(screen.getByRole("option", { name: /Open memory/ })).toBeVisible();
     expect(screen.queryByRole("option", { name: /runtime status/ })).not.toBeInTheDocument();
@@ -58,12 +58,12 @@ describe("Action palette", () => {
     const user = userEvent.setup();
     const close = vi.fn();
     const invoke = vi.fn()
-      .mockResolvedValueOnce("Agent: Kai\nProcess: alive")
+      .mockResolvedValueOnce("Agent: Spear\nProcess: alive")
       .mockResolvedValueOnce(null);
     render(<ActionPalette
       actions={[
         action("memory.manage", "Open memory"),
-        action("runtime.status.read", "Show runtime status", "Kai"),
+        action("runtime.status.read", "Show runtime status", "Spear"),
       ]}
       error={null}
       loading={false}
@@ -73,9 +73,9 @@ describe("Action palette", () => {
 
     const search = screen.getByRole("combobox", { name: "Search actions" });
     await user.type(search, "{ArrowDown}{Enter}");
-    expect(await screen.findByText(/Agent: Kai/)).toBeVisible();
+    expect(await screen.findByText(/Agent: Spear/)).toBeVisible();
     expect(invoke).toHaveBeenCalledWith(expect.objectContaining({
-      targetLabel: "Kai",
+      targetLabel: "Spear",
     }));
     await user.clear(search);
     await user.type(search, "memory{Enter}");

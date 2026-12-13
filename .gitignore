@@ -1,6 +1,5 @@
 # Environment
 /.env
-.venv/
 
 # Service config (user-specific, contains service selections)
 /services.yaml
@@ -10,32 +9,30 @@
 /workspaces.yaml
 /memory-projects.yaml
 
-# Python
-__pycache__/
-*.pyc
-*.egg-info/
-dist/
-build/
+# Rust build artifacts
+/target/
+**/*.rs.bk
 
-# Tool caches
-.pytest_cache/
-.ruff_cache/
+# Frontend tool caches
 /workshop-client/node_modules/
 /workshop-client/coverage/
 
 # Runtime artifacts
-.kai-backup/
-kai.db
+.spear-backup/
+spear.db
+spear.db-wal
+spear.db-shm
 logs/
 history/
 memory/
+memory-backups/
 preferences/
 files/
 .responding_to
 models/
 install.conf
 
-# Claude Code local config
+# Agent local config
 .claude/
 
 # OS / IDE
@@ -43,6 +40,3 @@ install.conf
 .idea/
 .vscode/
 *.swp
-
-# Tag dedup script audit logs (one per --apply run; never tracked)
-scripts/.tag-dedup-audit-*.jsonl

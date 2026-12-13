@@ -1,5 +1,5 @@
 {
-  "name": "kai-workshop-client",
+  "name": "spear-workshop-client",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -12,7 +12,7 @@
     "dev": "vite",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "verify-generated": "npm run build && git diff --exit-code -- ../src/kai/workshop/static"
+    "verify-generated": "npm run build && git diff --exit-code -- ../crates/spear-workshop/static"
   },
   "dependencies": {
     "react": "19.2.8",

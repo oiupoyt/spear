@@ -65,7 +65,7 @@ function record(
       exclusionReason: null,
       invalidDefaulted: false,
       legacyDefaulted: false,
-      projectId: kind === "episode" ? "kai" : null,
+      projectId: kind === "episode" ? "spear" : null,
       retrievable: true,
       scope: kind === "episode" ? "project" : "global",
       scopeConfidence: 1,
@@ -88,10 +88,10 @@ function detail(item: WorkshopMemoryRecord): WorkshopMemoryDetail {
     content: `${item.preview}\n\n<script>window.bad = true</script>`,
     episode: item.kind === "episode"
       ? {
-          actors: ["Daniel", "Kai"],
+          actors: ["Daniel", "Spear"],
           approach: "Install and verify.",
           context: "A production qualification.",
-          goal: "Deploy Kai",
+          goal: "Deploy Spear",
           lessons: null,
           outcome: "Succeeded",
           outcomeQuality: "success",
@@ -136,7 +136,7 @@ function legacyDetail(item: WorkshopMemoryRecord): WorkshopMemoryDetail {
 const source: WorkshopMemorySourceContext = {
   reason: null,
   result: {
-    authorDisplayName: "Kai",
+    authorDisplayName: "Spear",
     authorKind: "agent",
     authorPrincipalId: "prn_00000000000000000000000000000002",
     body: "Deployment completed.",
@@ -149,7 +149,7 @@ const source: WorkshopMemorySourceContext = {
     authorDisplayName: "Daniel",
     authorKind: "human",
     authorPrincipalId: "prn_00000000000000000000000000000001",
-    body: "Please deploy Kai.",
+    body: "Please deploy Spear.",
     channelId: "chn_00000000000000000000000000000001",
     createdAt: "2026-08-24T10:00:00Z",
     messageId: "msg_00000000000000000000000000000001",
@@ -159,13 +159,13 @@ const source: WorkshopMemorySourceContext = {
 
 describe("Workshop Memory explorer", () => {
   const fact = record("memory-1", "Daniel prefers concise output.");
-  const episode = record("memory-2", "Kai deployment episode", "episode");
+  const episode = record("memory-2", "Spear deployment episode", "episode");
 
   beforeEach(() => {
     vi.clearAllMocks();
     vi.mocked(loadMemoryStats).mockResolvedValue({
-      allowedProjects: [{ displayName: "Kai", projectId: "kai" }],
-      byScope: { global: 1, "project:kai": 1 },
+      allowedProjects: [{ displayName: "Spear", projectId: "spear" }],
+      byScope: { global: 1, "project:spear": 1 },
       bySource: { episode: 1, extracted: 1 },
       byType: { episode: 1, fact: 1 },
       episodes: 1,
@@ -183,7 +183,7 @@ describe("Workshop Memory explorer", () => {
     );
     vi.mocked(loadMemorySource).mockResolvedValue(source);
     vi.mocked(searchMemories).mockResolvedValue({
-      activeProjectId: "kai",
+      activeProjectId: "spear",
       hits: [{ adjustedScore: 0.8, compactRecall: "{}", rawScore: 0.9, record: fact }],
       reason: "ok",
     });
@@ -229,11 +229,11 @@ describe("Workshop Memory explorer", () => {
     expect(await screen.findByRole("heading", { name: "Memory", level: 1 })).toBeVisible();
     expect(document.querySelector(".breadcrumbs")).toBeNull();
     expect(screen.getByText("2")).toBeVisible();
-    expect(await screen.findByText("Kai deployment episode")).toBeVisible();
+    expect(await screen.findByText("Spear deployment episode")).toBeVisible();
     expect(await screen.findByText("Episode structure")).toBeVisible();
-    expect(screen.getByText("Deploy Kai")).toBeVisible();
+    expect(screen.getByText("Deploy Spear")).toBeVisible();
     expect(screen.getByText("Agent recall preview")).toBeVisible();
-    expect(screen.getByText("Please deploy Kai.")).toBeVisible();
+    expect(screen.getByText("Please deploy Spear.")).toBeVisible();
     expect(container.querySelector("script")).toBeNull();
     expect(screen.getByText("<script>window.bad = true</script>")).toBeVisible();
     expect(onSelectMemory).toHaveBeenCalledWith("memory-2");
@@ -303,7 +303,7 @@ describe("Workshop Memory explorer", () => {
       />,
     );
 
-    expect(await screen.findByText("Kai deployment episode")).toBeVisible();
+    expect(await screen.findByText("Spear deployment episode")).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Load more memories" }));
     expect(await screen.findByText("Daniel prefers concise output.")).toBeVisible();
     expect(loadMemoryRecords).toHaveBeenCalledWith(
@@ -312,14 +312,14 @@ describe("Workshop Memory explorer", () => {
     );
 
     await user.selectOptions(screen.getByLabelText("Kind"), "episode");
-    await user.selectOptions(screen.getByLabelText("Project"), "kai");
+    await user.selectOptions(screen.getByLabelText("Project"), "spear");
     await user.type(screen.getByLabelText("Tag"), "deployment");
     await user.click(screen.getByRole("button", { name: "Apply filters" }));
     await waitFor(() => expect(loadMemoryRecords).toHaveBeenLastCalledWith(
       "session-secret",
       expect.objectContaining({
         kind: "episode",
-        projectId: "kai",
+        projectId: "spear",
         scope: "project",
         tag: "deployment",
       }),
@@ -339,7 +339,7 @@ describe("Workshop Memory explorer", () => {
     await waitFor(() => expect(searchMemories).toHaveBeenCalledWith(
       "session-secret",
       "concise output",
-      expect.objectContaining({ kind: "episode", projectId: "kai", limit: 50 }),
+      expect.objectContaining({ kind: "episode", projectId: "spear", limit: 50 }),
     ));
   });
 
@@ -362,7 +362,7 @@ describe("Workshop Memory explorer", () => {
       />,
     );
 
-    const first = await screen.findByRole("option", { name: /Kai deployment episode/ });
+    const first = await screen.findByRole("option", { name: /Spear deployment episode/ });
     first.focus();
     await user.keyboard("{ArrowDown}");
     expect(screen.getByRole("option", { name: /Daniel prefers concise output/ })).toHaveFocus();
@@ -456,11 +456,11 @@ describe("Workshop Memory explorer", () => {
       />,
     );
 
-    await screen.findByText("Kai deployment episode");
+    await screen.findByText("Spear deployment episode");
     await user.click(screen.getByRole("button", { name: "Select memories" }));
-    await user.click(screen.getByRole("checkbox", { name: /Select Kai deployment episode/ }));
+    await user.click(screen.getByRole("checkbox", { name: /Select Spear deployment episode/ }));
     await user.click(screen.getByRole("checkbox", { name: /Select Daniel prefers concise output/ }));
-    await user.selectOptions(screen.getByLabelText("Move selected memories to"), "project:kai");
+    await user.selectOptions(screen.getByLabelText("Move selected memories to"), "project:spear");
     await user.click(screen.getByRole("button", { name: "Move selected…" }));
     await user.click(screen.getByRole("button", { name: "Confirm move" }));
 
@@ -481,18 +481,18 @@ describe("Workshop Memory explorer", () => {
       />,
     );
 
-    await screen.findByText("Kai deployment episode");
+    await screen.findByText("Spear deployment episode");
     expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Select memories" }));
     expect(screen.getByRole("complementary", { name: "Memory selection" })).toHaveTextContent(
       "Choose memories",
     );
-    await user.click(screen.getByRole("checkbox", { name: /Select Kai deployment episode/ }));
+    await user.click(screen.getByRole("checkbox", { name: /Select Spear deployment episode/ }));
     await user.click(screen.getByRole("checkbox", { name: /Select Daniel prefers concise output/ }));
-    await user.selectOptions(screen.getByLabelText("Move selected memories to"), "project:kai");
+    await user.selectOptions(screen.getByLabelText("Move selected memories to"), "project:spear");
     await user.click(screen.getByRole("button", { name: "Move selected…" }));
     const dialog = screen.getByRole("dialog", { name: "Move 2 memories?" });
-    expect(dialog).toHaveTextContent("project kai");
+    expect(dialog).toHaveTextContent("project spear");
     expect(dialog).toHaveTextContent("Daniel prefers concise output.");
 
     await user.click(screen.getByRole("button", { name: "Cancel" }));
@@ -503,7 +503,7 @@ describe("Workshop Memory explorer", () => {
     await waitFor(() => expect(moveMemoriesScope).toHaveBeenCalledWith(
       "session-secret",
       expect.arrayContaining(["memory-1", "memory-2"]),
-      { scope: "project", projectId: "kai" },
+      { scope: "project", projectId: "spear" },
     ));
     expect(await screen.findByRole("status")).toHaveTextContent("1 succeeded, 1 failed");
     expect(screen.getByText("1 selected")).toBeVisible();
@@ -529,11 +529,11 @@ describe("Workshop Memory explorer", () => {
       />,
     );
 
-    const row = await screen.findByRole("option", { name: /Kai deployment episode/ });
+    const row = await screen.findByRole("option", { name: /Spear deployment episode/ });
     await user.click(screen.getByRole("button", { name: "Select memories" }));
     await user.click(row);
     expect(screen.getByText("1 selected")).toBeVisible();
-    expect(screen.getByRole("checkbox", { name: /Select Kai deployment episode/ })).toBeChecked();
+    expect(screen.getByRole("checkbox", { name: /Select Spear deployment episode/ })).toBeChecked();
 
     await user.click(screen.getByRole("button", { name: "Move selected…" }));
     await user.click(screen.getByRole("button", { name: "Confirm move" }));
@@ -559,7 +559,7 @@ describe("Workshop Memory explorer", () => {
       />,
     );
 
-    await screen.findByText("Kai deployment episode");
+    await screen.findByText("Spear deployment episode");
     const addFact = screen.getByRole("button", { name: "Add fact" });
     expect(addFact).toHaveTextContent("");
     expect(addFact.querySelector("span")).toHaveAttribute("aria-hidden", "true");
@@ -572,7 +572,7 @@ describe("Workshop Memory explorer", () => {
     expect(closeEditor.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
     await user.type(screen.getByLabelText(/Content/), "A deliberately explicit fact.");
     await user.type(screen.getByLabelText(/Tags/), "qualification, explicit");
-    await user.selectOptions(screen.getByLabelText("Recall scope"), "project:kai");
+    await user.selectOptions(screen.getByLabelText("Recall scope"), "project:spear");
     await user.click(screen.getByRole("button", { name: "Create memory" }));
 
     await waitFor(() => expect(createMemoryFact).toHaveBeenCalledWith(
@@ -580,7 +580,7 @@ describe("Workshop Memory explorer", () => {
       expect.objectContaining({
         content: "A deliberately explicit fact.",
         tags: ["qualification", "explicit"],
-        target: { scope: "project", projectId: "kai" },
+        target: { scope: "project", projectId: "spear" },
       }),
     ));
     expect(await screen.findByRole("status")).toHaveTextContent("Explicit memory created.");

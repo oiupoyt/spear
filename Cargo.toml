@@ -1,0 +1,65 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/spear-core",
+    "crates/spear-store",
+    "crates/spear-backends",
+    "crates/spear-memory",
+    "crates/spear-workshop",
+    "crates/spear-integrations",
+    "crates/spear-telegram",
+    "crates/spear-cli",
+]
+
+[workspace.package]
+version = "2.1.0"
+edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/oiupoyt/spear"
+authors = ["Spear Contributors"]
+
+[workspace.dependencies]
+anyhow = "1.0"
+async-trait = "0.1"
+axum = { version = "0.8", features = ["multipart", "macros"] }
+base64 = "0.22"
+bytes = "1.0"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4.5", features = ["derive", "env"] }
+data-encoding = "2.10"
+dotenvy = "0.15"
+futures = "0.3"
+hex = "0.4"
+hmac = "0.12"
+libc = "0.2"
+qrcode = "0.14"
+rand = "0.9"
+regex = "1.12"
+reqwest = { version = "0.12", default-features = false, features = ["json", "multipart", "rustls-tls", "stream"] }
+rusqlite = { version = "0.41", features = ["bundled", "backup", "chrono", "serde_json"] }
+rust-embed = "8.12"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+sha1 = "0.10"
+sha2 = "0.10"
+subtle = "2.6"
+tempfile = "3.23"
+thiserror = "2.0"
+tokio = { version = "1.50", features = ["full"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["trace", "limit", "fs"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt", "json"] }
+uuid = { version = "1.21", features = ["v4", "v5", "serde"] }
+url = "2.5"
+dirs = "6.0"
+
+spear-core = { path = "crates/spear-core" }
+spear-store = { path = "crates/spear-store" }
+spear-backends = { path = "crates/spear-backends" }
+spear-memory = { path = "crates/spear-memory" }
+spear-workshop = { path = "crates/spear-workshop" }
+spear-integrations = { path = "crates/spear-integrations" }
+spear-telegram = { path = "crates/spear-telegram" }

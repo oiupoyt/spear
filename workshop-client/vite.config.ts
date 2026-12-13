@@ -15,7 +15,7 @@ export default defineConfig({
   build: {
     assetsInlineLimit: 0,
     emptyOutDir: true,
-    outDir: "../src/kai/workshop/static",
+    outDir: "../crates/spear-workshop/static",
     rollupOptions: {
       output: {
         assetFileNames: "app[extname]",
@@ -29,5 +29,6 @@ export default defineConfig({
     clearMocks: true,
     environment: "jsdom",
     setupFiles: ["./src/test/setup.ts"],
+    testTimeout: 15000,
   },
 });

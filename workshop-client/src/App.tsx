@@ -134,16 +134,16 @@ import {
   useHumanAvatarOverride,
 } from "./HumanAvatar";
 
-const BROWSER_CREDENTIAL_KEY = "kai.workshop.client-credential.v1";
-const TAB_CHANNEL_KEY = "kai.workshop.active-channel.v1";
-const LEGACY_SESSION_KEY = "kai.workshop.read-session.v1";
-const ACTIVE_RUNS_KEY = "kai.workshop.active-runs.v2";
-const LEGACY_ACTIVE_RUN_KEY = "kai.workshop.active-run.v1";
-const DRAFTS_KEY = "kai.workshop.drafts.v1";
-const VIEWPORTS_KEY = "kai.workshop.timeline-viewports.v1";
-const SIDEBAR_LAYOUT_KEY = "kai.workshop.sidebar-layout.v4";
-const CONTEXT_SECTION_STATE_KEY = "kai.workshop.context-sections.v1";
-const SIDEBAR_SECTION_STATE_KEY = "kai.workshop.sidebar-sections.v1";
+const BROWSER_CREDENTIAL_KEY = "spear.workshop.client-credential.v1";
+const TAB_CHANNEL_KEY = "spear.workshop.active-channel.v1";
+const LEGACY_SESSION_KEY = "spear.workshop.read-session.v1";
+const ACTIVE_RUNS_KEY = "spear.workshop.active-runs.v2";
+const LEGACY_ACTIVE_RUN_KEY = "spear.workshop.active-run.v1";
+const DRAFTS_KEY = "spear.workshop.drafts.v1";
+const VIEWPORTS_KEY = "spear.workshop.timeline-viewports.v1";
+const SIDEBAR_LAYOUT_KEY = "spear.workshop.sidebar-layout.v4";
+const CONTEXT_SECTION_STATE_KEY = "spear.workshop.context-sections.v1";
+const SIDEBAR_SECTION_STATE_KEY = "spear.workshop.sidebar-sections.v1";
 const TIMELINE_FOLLOW_DISTANCE_PX = 96;
 const UI_SCALE = 1.5;
 const MIN_SIDEBAR_WIDTH_PX = 176 * UI_SCALE;
@@ -498,7 +498,7 @@ function SectionChevron({ expanded }: { expanded: boolean }): React.JSX.Element 
   );
 }
 
-const CONTEXT_LAYOUT_KEY = "kai.workshop.context-layout.v4";
+const CONTEXT_LAYOUT_KEY = "spear.workshop.context-layout.v4";
 const MIN_CONTEXT_WIDTH_PX = 240 * UI_SCALE;
 const DEFAULT_CONTEXT_WIDTH_PX = MIN_CONTEXT_WIDTH_PX;
 const MAX_CONTEXT_WIDTH_PX = 560 * UI_SCALE;
@@ -851,7 +851,7 @@ function runStatusCopy(run: WorkshopRun): string {
     authentication_expired: "Sign in to the configured backend again, then retry.",
     authentication_required: "Sign in to the configured backend, then retry.",
     backend_crashed: "The agent process stopped unexpectedly. Retry this request.",
-    execution_interrupted: "Kai was interrupted while the agent was working. Retry this request.",
+    execution_interrupted: "Spear was interrupted while the agent was working. Retry this request.",
     model_unavailable: "The configured model is unavailable. Choose an available model, then retry.",
     no_response: "The agent ended without a response. Retry this request.",
     provider_unavailable: "The provider is temporarily unavailable. Try again later.",
@@ -860,7 +860,7 @@ function runStatusCopy(run: WorkshopRun): string {
   };
   return (
     (run.terminalCode && actionableFailures[run.terminalCode]) ||
-    "The agent could not complete this request. Retry it or ask the operator to inspect Kai."
+    "The agent could not complete this request. Retry it or ask the operator to inspect Spear."
   );
 }
 
@@ -911,7 +911,7 @@ function EnrollmentView({
       <div className="enrollment-glow" aria-hidden="true" />
       <header className="enrollment-brand">
         <span className="brand-mark">K</span>
-        <span>Kai Workshop</span>
+        <span>Spear Workshop</span>
         <span className="preview-badge">Workshop preview</span>
       </header>
 
@@ -921,7 +921,7 @@ function EnrollmentView({
           <h1>People and agents, working in the same room.</h1>
           <p className="lede">
             Open the canonical conversation already shared with Telegram. Your
-            history and live updates come from Kai—not from this browser.
+            history and live updates come from Spear—not from this browser.
           </p>
 
           <ol className="threshold-steps" aria-label="How Workshop connects">
@@ -929,7 +929,7 @@ function EnrollmentView({
               <span>01</span>
               <div>
                 <strong>Enroll this device</strong>
-                <p>Use a short-lived grant issued by the Kai operator.</p>
+                <p>Use a short-lived grant issued by the Spear operator.</p>
               </div>
             </li>
             <li>
@@ -966,7 +966,7 @@ function EnrollmentView({
           ) : (
             <p className="card-copy">
               The session credential remains in this browser profile for this
-              Kai origin and is never written to the URL.
+              Spear origin and is never written to the URL.
             </p>
           )}
 
@@ -992,7 +992,7 @@ function EnrollmentView({
                   value={enrollmentToken}
                   onChange={(event) => setEnrollmentToken(event.target.value)}
                   maxLength={512}
-                  placeholder="kai_ws_enroll_v1.…"
+                  placeholder="spear_ws_enroll_v1.…"
                   autoComplete="off"
                   spellCheck={false}
                   required
@@ -2953,7 +2953,7 @@ function ThreadPane({
       setDraft("");
       setPendingMessageId(null);
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : "Kai could not send this reply.");
+      setError(caught instanceof Error ? caught.message : "Spear could not send this reply.");
     } finally {
       setSubmitting(false);
     }
@@ -3051,7 +3051,7 @@ function ThreadPane({
 
   return (
     <div className="thread-pane">
-      {/* One-line bar like the sidebar's "Kai Workshop" bar: the label on the
+      {/* One-line bar like the sidebar's "Spear Workshop" bar: the label on the
           left, vertically centered, and the thread actions beside it. The
           reply count is not repeated here; the thread itself shows it. */}
       <header className="thread-header">
@@ -4949,7 +4949,7 @@ function WorkshopView({
       }
     } catch (caught) {
       setSubmissionError(
-        caught instanceof Error ? caught.message : "Kai could not run this command.",
+        caught instanceof Error ? caught.message : "Spear could not run this command.",
       );
     } finally {
       setSubmitting(false);
@@ -5012,7 +5012,7 @@ function WorkshopView({
       >
         <header className="sidebar-header">
           <div className="sidebar-title">
-            <p className="overline">Kai Workshop</p>
+            <p className="overline">Spear Workshop</p>
           </div>
           <div className="sidebar-header-actions">
             {/* The sidebar's own tool button, so the toggle matches the other
@@ -5343,8 +5343,8 @@ function WorkshopView({
           className={`sidebar-footer ${workspacesOpen || scheduledJobsOpen || memoryOpen || settingsOpen ? "active" : ""}`}
         >
           {profileMenuOpen && (
-            <div className="profile-menu" role="menu" aria-label="Your Kai menu">
-              <p className="overline">Your Kai</p>
+            <div className="profile-menu" role="menu" aria-label="Your Spear menu">
+              <p className="overline">Your Spear</p>
               <button
                 type="button"
                 role="menuitem"
@@ -5564,7 +5564,7 @@ function WorkshopView({
         <>
       <section className="conversation-pane">
         {/* One-line bar like the side panels' headers: the conversation name
-            styled as the sidebar's "Kai Workshop" label, vertically centered,
+            styled as the sidebar's "Spear Workshop" label, vertically centered,
             with the connection state on the right. */}
         <header className="conversation-header">
           <h2>{symbol} {channelName}</h2>
@@ -5899,7 +5899,7 @@ function WorkshopView({
           ) : (
             <p className="read-only-channel-notice">
               {channel.kind === "notification"
-                ? "This channel is outbound-only. Kai records delivery here, but it does not accept conversation commands."
+                ? "This channel is outbound-only. Spear records delivery here, but it does not accept conversation commands."
                 : directMessageArchived
                   ? "This direct message is archived for you. Restore it to send messages."
                 : channel.kind === "direct" &&
@@ -5976,7 +5976,7 @@ function WorkshopView({
         <div className="context-scroll">
           {/* The conversation is already named in the timeline header, so this
               bar holds only the panel label and the conversation's actions,
-              laid out like the sidebar's "Kai Workshop" bar. */}
+              laid out like the sidebar's "Spear Workshop" bar. */}
           <header className="context-channel-header">
             <p className="overline">Channel context</p>
             {channel.kind === "group" &&
@@ -7753,7 +7753,7 @@ function WorkshopApp(): React.JSX.Element {
   }
 
   if (!session || !navigation) {
-    return <main className="loading-workshop">Opening Kai Workshop…</main>;
+    return <main className="loading-workshop">Opening Spear Workshop…</main>;
   }
 
   return (

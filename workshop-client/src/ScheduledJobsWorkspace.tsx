@@ -149,7 +149,7 @@ export function ScheduledJobsWorkspace({
         <header className="workspaces-header"><h1>Scheduled jobs</h1><div className="workspaces-header-actions"><button className="nav-tool-button" type="button" aria-label="Back to conversation" title="Back to conversation" onClick={onClose}><BackIcon /></button></div></header>
         {(notice || error) && <div className="workspaces-notices" aria-live="polite">{notice && <p className="settings-notice" role="status">{notice}</p>}{error && <p className="settings-error" role="alert">{error}</p>}</div>}
         <section className="scheduled-job-catalogue" aria-label="Active scheduled jobs">
-          {loading ? <p className="workspaces-empty">Loading scheduled jobs…</p> : jobs.length === 0 ? <div className="scheduled-jobs-empty"><ClockIcon /><h2>No active scheduled jobs</h2><p>Jobs created through Kai will appear here for inspection and cancellation.</p></div> : <>{renderGroup("Upcoming", oneTimeJobs)}{renderGroup("Recurring", recurringJobs)}</>}
+          {loading ? <p className="workspaces-empty">Loading scheduled jobs…</p> : jobs.length === 0 ? <div className="scheduled-jobs-empty"><ClockIcon /><h2>No active scheduled jobs</h2><p>Jobs created through Spear will appear here for inspection and cancellation.</p></div> : <>{renderGroup("Upcoming", oneTimeJobs)}{renderGroup("Recurring", recurringJobs)}</>}
         </section>
       </section>
       <aside className="context-pane workspace-detail scheduled-job-detail" aria-label="Scheduled job detail">

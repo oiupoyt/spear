@@ -146,7 +146,7 @@ export function ConsolidationEditor({
     if (blocker) return;
     const accepted = await confirm(
       `${consolidation ? "Update" : "Save"} this consolidation? ${preview}. ` +
-        "Applying the plan keeps the other facts only as evidence; Kai will not recall them.",
+        "Applying the plan keeps the other facts only as evidence; Spear will not recall them.",
     );
     if (!accepted) return;
     setSaving(true);

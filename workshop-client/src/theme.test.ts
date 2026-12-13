@@ -19,7 +19,7 @@ describe("Workshop theme application", () => {
     expect(applyWorkshopTheme(DEFAULT_WORKSHOP_THEME_ID)).toBe(DEFAULT_WORKSHOP_THEME_ID);
     expect(document.documentElement.dataset.workshopTheme).toBe(DEFAULT_WORKSHOP_THEME_ID);
     expect(document.documentElement.style.colorScheme).toBe("dark");
-    expect(sessionStorage.getItem("kai.workshop.theme-hint.v1")).toBe(DEFAULT_WORKSHOP_THEME_ID);
+    expect(sessionStorage.getItem("spear.workshop.theme-hint.v1")).toBe(DEFAULT_WORKSHOP_THEME_ID);
   });
 
   it("exposes the complete curated light and dark catalog", () => {
@@ -48,7 +48,7 @@ describe("Workshop theme application", () => {
   });
 
   it("fails closed when a render hint is unknown", () => {
-    sessionStorage.setItem("kai.workshop.theme-hint.v1", "../../custom.css");
+    sessionStorage.setItem("spear.workshop.theme-hint.v1", "../../custom.css");
     expect(restoreWorkshopThemeHint()).toBe(DEFAULT_WORKSHOP_THEME_ID);
     expect(document.documentElement.dataset.workshopTheme).toBe(DEFAULT_WORKSHOP_THEME_ID);
   });
@@ -56,7 +56,7 @@ describe("Workshop theme application", () => {
   it("clears a prior principal's hint", () => {
     applyWorkshopTheme(DEFAULT_WORKSHOP_THEME_ID);
     clearWorkshopThemeHint();
-    expect(sessionStorage.getItem("kai.workshop.theme-hint.v1")).toBeNull();
+    expect(sessionStorage.getItem("spear.workshop.theme-hint.v1")).toBeNull();
     expect(document.documentElement.dataset.workshopTheme).toBe(DEFAULT_WORKSHOP_THEME_ID);
   });
 });
